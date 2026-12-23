@@ -37,6 +37,7 @@ Usage:
   uv run fetch-sources BARK --letter-only
 """
 
+import argparse
 import re
 import sys
 import gzip
@@ -683,31 +684,24 @@ def download(ticker: str, date: str, quarter: str, path: Path, kind: str,
 # ---------------------------------------------------------------------------
 
 def main():
+    parser = argparse.ArgumentParser(
+        description="Download SEC EDGAR reports and earnings letters listed in SOURCES.yml."
+    )
+    parser.add_argument("ticker", help="Ticker symbol (e.g. ODD)")
+    parser.add_argument("date", nargs="?", help="Optional announcement date (YYYY-MM-DD)")
+    parser.add_argument("--url", dest="explicit_url",
+                        help="Explicit SEC filing URL (bypasses auto-discovery for report)")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--report-only", action="store_true", help="Download reports only")
+    group.add_argument("--letter-only", action="store_true", help="Download letters only")
+    args = parser.parse_args()
     setup_logging()
-    args = sys.argv[1:]
-    explicit_url = None
-    want_reports, want_letters = True, True
 
-    flags = {"--report-only", "--letter-only", "--url"}
-    i = 0
-    rest = []
-    while i < len(args):
-        a = args[i]
-        if a == "--url":
-            explicit_url = args[i + 1]; i += 2
-        elif a == "--report-only":
-            want_letters = False; i += 1
-        elif a == "--letter-only":
-            want_reports = False; i += 1
-        else:
-            rest.append(a); i += 1
-
-    if len(rest) < 1 or len(rest) > 2:
-        print(__doc__)
-        sys.exit(1)
-
-    ticker_filter = rest[0].upper()
-    date_filter   = rest[1]         if len(rest) >= 2 else None
+    ticker_filter = args.ticker.upper()
+    date_filter = args.date
+    explicit_url = args.explicit_url
+    want_reports = not args.letter_only
+    want_letters = not args.report_only
 
     if date_filter:
         # Single quarter: build jobs directly (entry may not have report URL yet)

@@ -365,7 +365,9 @@ def compute_official(ticker: str, data: dict, price: float) -> dict:
         c["fcf_yoy"] = _yoy(c.get("fcf_co"), prior.get("fcf_co") if prior else None)
 
     # ---- NQ guidance vs next quarter's actual (retrospective accuracy) ----
-    col_by_id = {c["id"]: c for c in cols}
+    qcols_by_fy_q = {
+        (fy_token(qid), q_num(qid)): col for qid, col in all_qcols.items()
+    }
     for c in cols:
         if c.get("is_fy"):
             c["vs_nq_guid"] = None
@@ -375,10 +377,11 @@ def compute_official(ticker: str, data: dict, price: float) -> dict:
             c["vs_nq_guid"] = None
             continue
         n, fy = q_num(c["id"]), int(fy_token(c["id"]))
-        next_id = f"q1-{fy + 1}" if n == 4 else f"q{n + 1}-{fy}"
-        nxt = col_by_id.get(next_id)
+        next_key = (str(fy + 1), 1) if n == 4 else (str(fy), n + 1)
+        nxt = qcols_by_fy_q.get(next_key)
         rev = nxt.get("revenue") if nxt else None
-        c["vs_nq_guid"] = (rev / ((nq[0] + nq[1]) / 2) - 1) if rev is not None else None
+        mid = (nq[0] + nq[1]) / 2
+        c["vs_nq_guid"] = (rev / mid - 1) if rev is not None and mid > 0 else None
 
     # ---- FY guidance vs actual full-year revenue (retrospective accuracy) ----
     # Q1-Q3 give updated guidance for the current FY; Q4 gives initial guidance for FY+1.
@@ -395,7 +398,7 @@ def compute_official(ticker: str, data: dict, price: float) -> dict:
         fy_actual = all_fycols.get(f"FY-{target_fy}")
         actual_rev = fy_actual.get("revenue") if fy_actual else None
         mid = (fy_guid[0] + fy_guid[1]) / 2
-        c["vs_fy_guid"] = (actual_rev / mid - 1) if actual_rev is not None else None
+        c["vs_fy_guid"] = (actual_rev / mid - 1) if actual_rev is not None and mid > 0 else None
 
     # ---- per-column valuation: close on the report date × then-current data ----
     closes = load_closes(ticker)
@@ -413,6 +416,8 @@ def compute_official(ticker: str, data: dict, price: float) -> dict:
             if not rev or not cap:
                 return None
             lo, hi = rev
+            if lo <= 0 or hi <= 0:
+                return None
             return (cap / (hi * fmult), cap / (lo * fmult))
         c["guid_ps"] = ps_rng(c.get("guid_fy"))
         c["est_ps"] = ps_rng(c.get("est_fy"))
@@ -421,7 +426,9 @@ def compute_official(ticker: str, data: dict, price: float) -> dict:
         c["nq_ps"] = None
         if c["mktcap"] and nq and base is not None:
             b = base * fmult
-            c["nq_ps"] = (c["mktcap"] / (b + nq[1] * fmult), c["mktcap"] / (b + nq[0] * fmult))
+            hi_den, lo_den = b + nq[1] * fmult, b + nq[0] * fmult
+            if hi_den > 0 and lo_den > 0:
+                c["nq_ps"] = (c["mktcap"] / hi_den, c["mktcap"] / lo_den)
 
         cash, td = c.get("cash"), c.get("total_debt")
         c["cash_val"] = cash * fmult if cash is not None else None
@@ -482,6 +489,8 @@ def compute_official(ticker: str, data: dict, price: float) -> dict:
         if not rev or not mktcap:
             return None
         lo, hi = rev
+        if lo <= 0 or hi <= 0:
+            return None
         return (mktcap / (hi * fmult), mktcap / (lo * fmult))
 
     result["fwd_ps_guid"] = cur_ps(midpoint(latest, "guidance_fy_revenue"))
@@ -493,8 +502,10 @@ def compute_official(ticker: str, data: dict, price: float) -> dict:
         None if any(v is None for v in latest_rev3) else sum(latest_rev3))
     result["fwd_ps_nq"] = None
     if mktcap and nq and base is not None:
-        b = base * mult
-        result["fwd_ps_nq"] = (mktcap / (b + nq[1] * mult), mktcap / (b + nq[0] * mult))
+        b = base * fmult
+        hi_den, lo_den = b + nq[1] * fmult, b + nq[0] * fmult
+        if hi_den > 0 and lo_den > 0:
+            result["fwd_ps_nq"] = (mktcap / hi_den, mktcap / lo_den)
     return result
 
 

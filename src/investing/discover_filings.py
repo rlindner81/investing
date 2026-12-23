@@ -21,9 +21,12 @@ Usage:
 Output: <TICKER>/SOURCES.yml  +  <TICKER>/quarters/<date>_<quarter>-report.md
 """
 
+import argparse
 import sys
 import time
 from datetime import datetime
+
+from dateutil.relativedelta import relativedelta
 
 from investing.lib import REPO_ROOT, load_sources, get_logger, setup_logging
 
@@ -85,7 +88,8 @@ def enumerate_filings(cik: str, since: datetime) -> list[dict]:
     # Older filings live in separate files; pull them only if the window
     # reaches past what "recent" covers.
     for older in data.get("filings", {}).get("files", []):
-        oldest_recent = blocks[0].get("filingDate", [""])[-1]
+        recent_dates = blocks[0].get("filingDate") or []
+        oldest_recent = recent_dates[-1] if recent_dates else ""
         if oldest_recent and oldest_recent < since.strftime("%Y-%m-%d"):
             break
         time.sleep(REQUEST_DELAY)
@@ -126,30 +130,28 @@ def enumerate_filings(cik: str, since: datetime) -> list[dict]:
 # ---------------------------------------------------------------------------
 
 def main():
+    parser = argparse.ArgumentParser(
+        description="Auto-discover a ticker's past quarterly SEC filings."
+    )
+    parser.add_argument("ticker", help="Ticker symbol (e.g. ABNB)")
+    parser.add_argument("--years", type=int, default=3,
+                        help="Number of past years to scan (default: 3)")
+    parser.add_argument("--since", metavar="YYYY-MM-DD",
+                        help="Explicit start date (overrides --years)")
+    parser.add_argument("--no-download", action="store_true",
+                        help="Only write SOURCES.yml without downloading reports")
+    args = parser.parse_args()
     setup_logging()
-    args = sys.argv[1:]
-    years, since_str, do_download = 3, None, True
 
-    rest = []
-    i = 0
-    while i < len(args):
-        a = args[i]
-        if a == "--years":
-            years = int(args[i + 1]); i += 2
-        elif a == "--since":
-            since_str = args[i + 1]; i += 2
-        elif a == "--no-download":
-            do_download = False; i += 1
-        else:
-            rest.append(a); i += 1
-
-    if len(rest) != 1:
-        print(__doc__)
-        sys.exit(1)
-
-    ticker = rest[0].upper()
-    since = (datetime.strptime(since_str, "%Y-%m-%d") if since_str
-             else datetime.now().replace(year=datetime.now().year - years))
+    ticker = args.ticker.upper()
+    if args.since:
+        try:
+            since = datetime.strptime(args.since, "%Y-%m-%d")
+        except ValueError:
+            parser.error(f"invalid --since date: {args.since!r} (expected YYYY-MM-DD)")
+    else:
+        since = datetime.now() - relativedelta(years=args.years)
+    do_download = not args.no_download
 
     print(f"\n{'='*60}\nDiscovering {ticker} filings since {since:%Y-%m-%d}\n{'='*60}")
 

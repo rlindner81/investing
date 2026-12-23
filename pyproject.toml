@@ -7,6 +7,8 @@ dependencies = [
     "yfinance>=0.2",
     "rich>=13",
     "numpy>=2.5.1",
+    "pandas>=2.0",
+    "python-dateutil>=2.8",
     "scweet>=5.3",
 ]
 

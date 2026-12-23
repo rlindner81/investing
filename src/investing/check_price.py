@@ -18,12 +18,11 @@ import argparse
 from datetime import date, timedelta
 
 import pandas as pd
-import yaml
 from dateutil.relativedelta import relativedelta
 from rich.console import Console
 from rich.table import Table
 
-from investing.lib import REPO_ROOT, get_logger, setup_logging
+from investing.lib import REPO_ROOT, get_logger, load_tickers_config, setup_logging
 from investing.fetch_prices import (
     fetch_ticker,
     fetch_iv,
@@ -36,17 +35,11 @@ from investing.volume_profile import compute_poc
 log = get_logger(__name__)
 
 PRICES_DAILY = REPO_ROOT / "prices" / "daily"
-TICKERS_FILE = REPO_ROOT / "TICKERS.yml"
 
 SMA_WEEKS  = (5, 10, 20)
 SMA_MONTHS = (20, 50, 200)
 
 console = Console()
-
-
-def load_config() -> dict:
-    with TICKERS_FILE.open() as f:
-        return yaml.safe_load(f)
 
 
 def load_prices(ticker: str, auto_fetch: bool = False) -> pd.DataFrame | None:
@@ -97,7 +90,10 @@ def fmt_price(v: float) -> str:
 def trend_label(a: float, b: float, c: float, tol: float = 0.005) -> str:
     """↑/↓/~ for the sequence a→b→c (used by heuristics)."""
     def cmp(x: float, y: float) -> int:
-        diff = abs(x - y) / max(abs(x), abs(y))
+        denom = max(abs(x), abs(y))
+        if denom == 0:
+            return 0
+        diff = abs(x - y) / denom
         if diff < tol: return 0
         return 1 if x > y else -1
     d1, d2 = cmp(a, b), cmp(b, c)
@@ -110,7 +106,10 @@ def pair_arrows(a: float, b: float, c: float, tol: float = 0.005) -> tuple[str, 
     """Two-arrow prefix and color for the a/b and b/c pairs.
     ↑↑ green, ↓↓ red, anything mixed or flat → yellow."""
     def cmp(x: float, y: float) -> int:
-        diff = abs(x - y) / max(abs(x), abs(y))
+        denom = max(abs(x), abs(y))
+        if denom == 0:
+            return 0
+        diff = abs(x - y) / denom
         if diff < tol: return 0
         return 1 if x > y else -1
     sym = {1: "↑", -1: "↓", 0: "→"}
@@ -169,6 +168,8 @@ def rvol(df: pd.DataFrame, start_ts: pd.Timestamp, end_ts: pd.Timestamp, periods
     v1 = vol[loc - p1 + 1 : loc + 1].mean()
     v2 = vol[loc - p2 + 1 : loc + 1].mean()
     v3 = vol[loc - p3 + 1 : loc + 1].mean()
+    if not (v1 > 0 and v2 > 0 and v3 > 0):
+        return "n/a"
 
     r1, r2, r3 = period_avg/v1, period_avg/v2, period_avg/v3
     s1 = ">" if r1 >= r2 else "<"
@@ -487,7 +488,7 @@ def main() -> None:
         modes = ["weeks", "months"]
     requested = {t.upper() for t in args.tickers}
 
-    config = load_config()
+    config = load_tickers_config()
     known = {stock["symbol"]: stock for stock in config.get("stocks", [])}
 
     for symbol in requested:

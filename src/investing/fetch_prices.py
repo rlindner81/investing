@@ -28,22 +28,15 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
-import yaml
 import yfinance as yf
 from yfinance.exceptions import YFException, YFRateLimitError
 
-from investing.lib import REPO_ROOT, get_logger, setup_logging
+from investing.lib import REPO_ROOT, get_logger, load_tickers_config, setup_logging
 
 log = get_logger(__name__)
 
 START_DATE_DAILY  = date(2000, 1, 1)
 START_DATE_HOURLY = date(2024, 1, 1)
-TICKERS_FILE = REPO_ROOT / "TICKERS.yml"
-
-
-def load_config() -> dict:
-    with TICKERS_FILE.open() as f:
-        return yaml.safe_load(f)
 
 
 def expand_with_benchmarks(tickers: list[str]) -> list[str]:
@@ -51,7 +44,7 @@ def expand_with_benchmarks(tickers: list[str]) -> list[str]:
     a later `check-price <ticker>` finds every file it needs already fetched.
     Order-preserving and de-duplicated; benchmarks follow their stock."""
     benchmarks = {
-        s["symbol"]: s.get("benchmarks", []) for s in load_config().get("stocks", [])
+        s["symbol"]: s.get("benchmarks", []) for s in load_tickers_config().get("stocks", [])
     }
     result: list[str] = []
     for t in tickers:
@@ -74,8 +67,18 @@ def load_last_date(path: Path, index_col: str) -> date | None:
 
 
 def splits_since(ticker: str, since: date) -> list[date]:
-    s = yf.Ticker(ticker).splits
-    return list(s.index.date[s.index.date > since])
+    try:
+        s = yf.Ticker(ticker).splits
+        if s is None or s.empty:
+            return []
+        return [d for d in s.index.date if d > since]
+    except YFRateLimitError:
+        log.warning("%s: split check unavailable (yfinance rate limited)", ticker)
+    except YFException as e:
+        log.warning("%s: split check unavailable (%s: %s)", ticker, type(e).__name__, e)
+    except Exception:
+        log.error("%s: unexpected error checking splits", ticker, exc_info=True)
+    return []
 
 
 def _same_tail(old_tail: pd.DataFrame, fresh_tail: pd.DataFrame) -> bool:
@@ -116,10 +119,18 @@ def _raw_download(ticker: str, start: date, *, interval: str, prepost: bool) -> 
     )
     if df.empty:
         return df
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = (
+            df.columns.droplevel("Ticker")
+            if "Ticker" in df.columns.names
+            else df.columns.droplevel(-1)
+        )
     df = df[["Open", "High", "Low", "Close", "Volume"]]
-    df.columns = df.columns.droplevel("Ticker")
     if prepost:
-        df.index = df.index.tz_convert("UTC")
+        if df.index.tz is None:
+            df.index = df.index.tz_localize("UTC")
+        else:
+            df.index = df.index.tz_convert("UTC")
         df.index.name = "Datetime"
     else:
         df.index = df.index.date

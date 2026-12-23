@@ -46,3 +46,9 @@ def load_sources(ticker: str) -> dict:
     if "cik" in meta:
         meta["cik"] = str(meta["cik"]).zfill(10)
     return data
+
+
+def load_tickers_config() -> dict:
+    path = REPO_ROOT / "tickers.yml"
+    with path.open() as f:
+        return yaml.safe_load(f) or {}
