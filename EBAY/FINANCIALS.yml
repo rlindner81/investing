@@ -278,3 +278,22 @@ quarters:
     guidance_nq_revenue_high: 3120
     guidance_fy_revenue_low: 12321      # FY2026: 11–12% FX-neutral growth on FY2025 11,100 (CFO, call)
     guidance_fy_revenue_high: 12432
+
+  - id: q3-2026
+    end_date: 2026-09-30
+    report_date: 2026-10-28
+    announce_date: 2026-10-28
+    announce_session: after-close
+    revenue: 3206
+    shares_outstanding: 440
+    shares_short: 17.496
+    short_settlement_date: 2026-09-30
+    ytd_operating_cf: 2394
+    ytd_capex_ppe: 421
+    ytd_sbc: 511
+    cash: 1166
+    total_debt: 6733            # short-term 1,599 + long-term 5,134
+    guidance_nq_revenue_low: 3190       # Q4-2026 guidance ($3.19B–$3.24B)
+    guidance_nq_revenue_high: 3240
+    guidance_fy_revenue_low: 12620      # FY2026 guidance ($12.62B–$12.67B)
+    guidance_fy_revenue_high: 12670

@@ -114,3 +114,11 @@ _meta:
   letter: https://www.sec.gov/Archives/edgar/data/1853860/000162828026053508/erocopper-pressreleasex202.htm
   letter_type: 6-K
   transcript: https://stockanalysis.com/quote/tsx/ERO/transcripts/660778-q2-2026/
+'2026-11-02':
+  quarter: q3-2026
+  period_end: '2026-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/1853860/000162828026068971/
+  report_type: 6-K
+  letter: https://www.sec.gov/Archives/edgar/data/1853860/000162828026068971/erocopper-pressreleasex202.htm
+  letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/tsx/ERO/transcripts/726507-q3-2026/

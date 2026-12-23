@@ -294,3 +294,21 @@ quarters:
     total_debt: 2033              # 409 + 1,624
     guidance_fy_revenue_low: 4100         # raised from 4,040-4,100; 22%-23% YoY
     guidance_fy_revenue_high: 4150
+
+  - id: q3-2026
+    end_date: 2026-09-30
+    report_date: 2026-11-03
+    announce_date: 2026-11-03
+    announce_session: pre-open
+    revenue: 1112
+    shares_outstanding: 4037      # 3,942 + 95
+    shares_short: 261.328
+    short_settlement_date: 2026-09-30
+    ytd_operating_cf: 52
+    ytd_capex_ppe: 51
+    ytd_capex_software: 36
+    ytd_sbc: 189
+    cash: 2848
+    total_debt: 2070              # 452 + 1,618
+    guidance_fy_revenue_low: 4150         # raised from 4,100-4,150; 23%-25% YoY
+    guidance_fy_revenue_high: 4200

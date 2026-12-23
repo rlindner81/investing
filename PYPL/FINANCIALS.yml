@@ -302,3 +302,20 @@ quarters:
     guidance_nq_hint: eps-only          # Q3'26 GAAP & non-GAAP EPS low-single-digit decline
     guidance_fy_hint: eps-only          # raised FY'26 non-GAAP EPS to ~$5.38 (from low-single-digit decline to
                                         # slightly positive); GAAP EPS mid-single-digit decline reaffirmed
+
+  - id: q3-2026
+    end_date: 2026-09-30
+    report_date: 2026-10-27
+    announce_date: 2026-10-27
+    announce_session: pre-open         # 8-K item 2.02 accepted 2026-10-27 11:02 UTC = 07:02 ET
+    revenue: 8584
+    shares_outstanding: 837
+    shares_short: 29.919
+    short_settlement_date: 2026-09-30
+    ytd_operating_cf: 4709             # 9-month YTD (standalone Q3 = 1,592)
+    ytd_capex_ppe: 600                 # 9-month YTD (standalone Q3 = 161; Q3 FCF = 1,431 matching letter)
+    ytd_sbc: 767                       # 9-month YTD
+    cash: 7160
+    total_debt: 13472                  # short-term debt 2,533 + long-term 10,939 (matches co's "$13.5B debt")
+    guidance_nq_hint: eps-only          # Q4'26 GAAP EPS ~$1.37, non-GAAP EPS ~$1.43 (qualitative FXN rev on call)
+    guidance_fy_hint: eps-only          # raised FY'26 non-GAAP EPS to ~$5.60 (from ~$5.38); GAAP EPS ~$5.07

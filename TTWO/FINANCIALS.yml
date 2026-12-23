@@ -371,3 +371,23 @@ quarters:
     guidance_nq_revenue_high: 1470
     guidance_fy_revenue_low: 7900   # FY2027 (reiterated; Net Bookings $8.0–8.2B)
     guidance_fy_revenue_high: 8100
+
+  - id: q2-2027
+    end_date: 2026-09-30
+    report_date: 2026-11-09
+    announce_date: 2026-11-09
+    announce_session: after-close   # 8-K accepted 16:10:58 EST (returned to after-close)
+    revenue: 1497.0
+    shares_outstanding: 187.2       # 210.9 issued − 23.7 treasury
+    shares_short: 9.303
+    short_settlement_date: 2026-09-30
+    ytd_operating_cf: -173.5
+    ytd_capex_ppe: 163.3
+    ytd_capex_software: 372.4       # capitalized software dev (operating section)
+    ytd_sbc: 176.0
+    cash: 1149.4
+    total_debt: 2519.8             # 629.2 short-term + 1,890.6 long-term
+    guidance_nq_revenue_low: 3270   # Q3 FY2027 (GTA VI launch; Net Bookings $3.35–3.50B)
+    guidance_nq_revenue_high: 3420
+    guidance_fy_revenue_low: 7980   # FY2027 (raised; Net Bookings $8.0–8.2B reiterated)
+    guidance_fy_revenue_high: 8180

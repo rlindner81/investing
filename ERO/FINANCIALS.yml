@@ -294,3 +294,20 @@ quarters:
     cash: 101742
     total_debt: 554434        # 34,578 current + 519,856 long-term
     guidance_fy_hint: prod-guided
+
+  - id: q3-2026
+    end_date: 2026-09-30
+    report_date: 2026-11-02
+    announce_date: 2026-11-02
+    announce_session: after-close
+    revenue: 348034
+    shares_outstanding: 104413.777
+    shares_short: 6273.725
+    short_settlement_date: 2026-09-30
+    ytd_operating_cf: 421852
+    ytd_capex_ppe: 203080
+    ytd_capex_exploration: 19186
+    ytd_sbc: 11161
+    cash: 114053
+    total_debt: 467514        # 17,966 current + 449,548 long-term
+    guidance_fy_hint: prod-guided

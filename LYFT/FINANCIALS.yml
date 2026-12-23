@@ -222,3 +222,19 @@ quarters:
     cash: 1137942
     total_debt: 990560                # long-term debt, net
     guidance_nq_hint: gross-bookings-only
+
+  - id: q3-2026
+    end_date: 2026-09-30
+    report_date: 2026-11-05
+    announce_date: 2026-11-05
+    announce_session: after-close     # 8-K 2026-11-05 21:09Z = 16:09 ET
+    revenue: 1821822
+    shares_outstanding: 379216        # Class A 379,216 (no Class B)
+    shares_short: 78869.398
+    short_settlement_date: 2026-09-30
+    ytd_operating_cf: 986040
+    ytd_capex_ppe: 84476
+    ytd_sbc: 217342
+    cash: 1308869
+    total_debt: 999515                # long-term debt, net
+    guidance_nq_hint: gross-bookings-only

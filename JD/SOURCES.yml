@@ -100,3 +100,11 @@ _meta:
   report_type: 6-K
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312526347753/d143720dex991.htm
   letter_type: 6-K
+'2026-11-17':
+  quarter: q3-2026
+  period_end: '2026-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/1549802/000119312526464688/
+  report_type: 6-K
+  letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312526464688/d179042dex991.htm
+  letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/732471-q3-2026/

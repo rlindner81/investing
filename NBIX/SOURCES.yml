@@ -1,5 +1,13 @@
 _meta:
   cik: 0000914475
+'2026-11-02':
+  quarter: q3-2026
+  period_end: '2026-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/914475/000091447526000053/q3-2026xearningsrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/nbix/transcripts/720213-q3-2026/
 '2026-07-31':
   quarter: q2-2026
   period_end: '2026-06-30'

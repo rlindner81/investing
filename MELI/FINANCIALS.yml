@@ -227,3 +227,18 @@ quarters:
     ytd_sbc: 165
     cash: 3649
     total_debt: 10626        # current 6,482 + non-current 4,144
+
+  - id: q3-2026
+    end_date: 2026-09-30
+    report_date: 2026-11-05
+    announce_date: 2026-11-04
+    announce_session: after-close
+    revenue: 10750
+    shares_outstanding: 50.696802
+    shares_short: 0.897
+    short_settlement_date: 2026-09-30
+    ytd_operating_cf: 8687
+    ytd_capex_ppe: 1215
+    ytd_sbc: 235
+    cash: 4162
+    total_debt: 13190        # current 6,909 + non-current 6,281

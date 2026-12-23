@@ -277,3 +277,20 @@ quarters:
     total_debt: 0                   # \$600M revolver drawn AND repaid within the quarter
     guidance_fy_revenue_low: 2825   # FY2026 INGREZZA raised to \$2.825–2.875B
     guidance_fy_revenue_high: 2875
+
+  - id: q3-2026
+    end_date: 2026-09-30
+    report_date: 2026-11-02
+    announce_date: 2026-11-02
+    announce_session: after-close   # 8-K accepted 16:11 ET
+    revenue: 1122.7
+    shares_outstanding: 101.3
+    shares_short: 5.853
+    short_settlement_date: 2026-09-30
+    ytd_operating_cf: 677.4
+    ytd_capex_ppe: 28.5
+    ytd_sbc: 176.5
+    cash: 641.5
+    total_debt: 0
+    guidance_fy_revenue_low: 2900   # FY2026 INGREZZA raised to \$2.90–2.925B
+    guidance_fy_revenue_high: 2925

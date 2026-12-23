@@ -97,3 +97,9 @@ _meta:
   report: https://www.sec.gov/Archives/edgar/data/1855612/000185561226000123/a2026q2-earningspressrelea.htm
   report_type: 6-K
   transcript: https://stockanalysis.com/stocks/grab/transcripts/660332-q2-2026/
+'2026-11-03':
+  quarter: q3-2026
+  period_end: '2026-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/1855612/000185561226000148/a2026q3-earningspressrelea.htm
+  report_type: 6-K
+  transcript: https://stockanalysis.com/stocks/grab/transcripts/722822-q3-2026/

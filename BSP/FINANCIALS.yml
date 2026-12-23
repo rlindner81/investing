@@ -1,24 +1,16 @@
 # BSP (Bending Spoons S.p.A.) — figures for multiple calculations.
 # Fiscal year = calendar year. All monetary values in USD thousands (US GAAP,
 # USD reporting currency despite the Italian domicile — no `currency` needed).
-# Sources: Q2-2026 6-K EX-99.1 under BSP/quarters/; pre-IPO history from the
-# 424B4 prospectus saved at BSP/press/2026-06-30_ipo-prospectus.md.
+# Sources: Q2-2026 and Q3-2026 6-K EX-99.1/EX-99.2 under BSP/quarters/; pre-IPO
+# history from the 424B4 prospectus saved at BSP/press/2026-06-30_ipo-prospectus.md.
 #
 # Notes specific to BSP:
 #   - IPO'd 2026-07-01 (Nasdaq: BSP, $29). q2-2026 is the FIRST reported quarter;
 #     every earlier quarter is pre-listing (no report_date, no price) and exists
 #     only as a TTM / YTD diff base.
 #   - The prospectus gives FY2023/24/25 annual + Q1-2025/Q1-2026 interim only; the
-#     Q2-2026 6-K adds Q2-2025 / H1-2025 comparatives. FY2023 and FY2024 have no
-#     quarterly split at all and are omitted.
-#   - Q3-2025 was NEVER published standalone. q3-2025 below is a PLACEHOLDER split
-#     of H2-2025 (= FY2025 − H1-2025):
-#       revenue 347,000 ≈ Q3-2026 guidance midpoint 739,000 ÷ 2.13 ("113% growth
-#         at the midpoint", press release) — approximate (±~1.5M from rounding);
-#       YTD cash-flow lines = H1-2025 + half of H2-2025.
-#     The split does NOT affect any TTM ending q4-2025 or later (those depend only
-#     on the H2 sum, which is exact) — only the q3-2025 column itself. Replace
-#     with the comparatives once the Q3-2026 6-K is out (~Nov 2026).
+#     Q2-2026 and Q3-2026 6-Ks add Q2-2025/H1-2025 and Q3-2025/9M-2025 comparatives.
+#     FY2023 and FY2024 have no quarterly split at all and are omitted.
 #   - Q1-2026 OCF is the RESTATED figure (75,654; originally 123,654 — $48M of
 #     Eventbrite restricted cash was misclassified into operating cash flow).
 #   - Capex: PP&E purchases plus a tiny "Purchase of intangible assets" line
@@ -56,17 +48,19 @@ quarters:
     ytd_sbc: 27885
     cash: 449654                  # from CF statement (no Q2-2025 balance sheet published)
 
-  - id: q3-2025                   # PLACEHOLDER split of H2-2025 — see header
+  - id: q3-2025
     end_date: 2025-09-30
-    revenue: 347000               # ≈ 739,000 ÷ 2.13 (Q3-2026 guide "113% growth at midpoint")
-    ytd_operating_cf: 189167      # 87,733 + (290,600 − 87,733) / 2
-    ytd_capex_ppe: 392            # 282 + (501 − 282) / 2
-    ytd_capex_intangibles: 60     # 53 + (67 − 53) / 2
-    ytd_sbc: 41704                # 27,885 + (55,523 − 27,885) / 2
+    revenue: 346668
+    shares_outstanding: 578586    # 654,174 issued − 75,588 treasury (Q3-2026 6-K EX-99.2)
+    ytd_operating_cf: 210855
+    ytd_capex_ppe: 354
+    ytd_capex_intangibles: 60
+    ytd_sbc: 34358
+    cash: 795294                  # from CF statement (no Q3-2025 balance sheet published)
 
   - id: q4-2025
     end_date: 2025-12-31
-    revenue: 389358               # FY2025 1,306,404 − H1 570,046 − Q3 placeholder 347,000
+    revenue: 389690               # FY2025 1,306,404 − 9M 916,714
     shares_outstanding: 596742    # 669,541,360 issued − 72,798,960 treasury (audited BS)
     ytd_operating_cf: 290600
     ytd_capex_ppe: 501
@@ -107,3 +101,24 @@ quarters:
     guidance_nq_revenue_high: 745000
     guidance_fy_revenue_low: 2780000    # FY2026 guidance
     guidance_fy_revenue_high: 2820000
+
+  - id: q3-2026
+    end_date: 2026-09-30
+    report_date: 2026-11-19
+    announce_date: 2026-11-19
+    announce_session: after-close # 6-K accepted 16:22 ET (21:22 UTC); call 08:00 ET Nov 20
+    revenue: 780222
+    shares_outstanding: 640549    # 713,270 issued − 72,721 treasury (Q3-2026 6-K EX-99.2);
+    shares_short: 20138.762
+    short_settlement_date: 2026-09-30
+                                  #   first quarter reflecting the July IPO (+39,643 primary)
+    ytd_operating_cf: 515631
+    ytd_capex_ppe: 9162
+    ytd_capex_intangibles: 0
+    ytd_sbc: 65584
+    cash: 1021233
+    total_debt: 4906595           # 826,180 current + 4,080,415 non-current
+    guidance_nq_revenue_low: 984000     # Q4-2026 guidance (6-K EX-99.1 "Outlook", incl. Airtable + Miro)
+    guidance_nq_revenue_high: 1000000
+    guidance_fy_revenue_low: 3070000    # FY2026 guidance (raised from $2.78B–$2.82B)
+    guidance_fy_revenue_high: 3090000

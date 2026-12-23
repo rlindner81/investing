@@ -3,8 +3,11 @@ _meta:
 '2026-11-09':
   quarter: q2-2027
   period_end: '2026-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/946581/000162828026072254/
+  report_type: 10-Q
   letter: https://www.sec.gov/Archives/edgar/data/946581/000162828026072175/ttwo2q27earningsrelease.htm
   letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/ttwo/transcripts/727689-q2-2027/
 '2026-08-07':
   quarter: q1-2027
   period_end: '2026-06-30'

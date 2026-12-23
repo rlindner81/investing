@@ -1,5 +1,13 @@
 _meta:
   cik: 0001633917
+'2026-10-27':
+  quarter: q3-2026
+  period_end: '2026-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1633917/000163391726000086/pypl3q-26earningsrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/pypl/transcripts/669270-q3-2026/
 '2026-07-28':
   quarter: q2-2026
   period_end: '2026-06-30'

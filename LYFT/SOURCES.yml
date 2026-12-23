@@ -128,3 +128,11 @@ _meta:
   quarter: q2-2026
   period_end: '2026-06-30'
   report: https://www.sec.gov/Archives/edgar/data/1759509/000162828026054499/
+'2026-11-06':
+  quarter: q3-2026
+  period_end: '2026-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/1759509/000162828026071225/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1759509/000162828026071043/lyft-20260930xpressrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/lyft/transcripts/726798-q3-2026/

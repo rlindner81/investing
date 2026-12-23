@@ -284,3 +284,22 @@ quarters:
     guidance_nq_revenue_high: 12860000
     guidance_fy_revenue_low: 51000000   # FY2026 (narrowed to $51.0–51.4B)
     guidance_fy_revenue_high: 51400000
+
+  - id: q3-2026
+    end_date: 2026-09-30
+    report_date: 2026-10-21
+    announce_date: 2026-10-20
+    announce_session: after-close
+    revenue: 12874176
+    shares_outstanding: 4106326      # 4,106,325,903 issued and outstanding
+    shares_short: 82230.159
+    short_settlement_date: 2026-09-30
+    ytd_operating_cf: 10196296
+    ytd_capex_ppe: 693540
+    ytd_sbc: 405440
+    cash: 8194275
+    total_debt: 15132394             # ST 2,474,796 + LT 12,657,598
+    guidance_nq_revenue_low: 13442000   # Q4'26
+    guidance_nq_revenue_high: 13442000
+    guidance_fy_revenue_low: 51100000   # FY2026 point estimate ($51.1B)
+    guidance_fy_revenue_high: 51100000

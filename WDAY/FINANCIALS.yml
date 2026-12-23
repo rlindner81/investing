@@ -258,3 +258,22 @@ quarters:
     guidance_nq_revenue_high: 2515
     guidance_fy_revenue_low: 9940     # FY2027 subscription (raised, low end)
     guidance_fy_revenue_high: 9950
+
+  - id: q3-2027
+    end_date: 2026-10-31
+    report_date: 2026-11-24
+    announce_date: 2026-11-24
+    announce_session: after-close
+    revenue: 2532
+    shares_outstanding: 238.690
+    shares_short: 11.75
+    short_settlement_date: 2026-10-30
+    ytd_operating_cf: 1950
+    ytd_capex_ppe: 183
+    ytd_sbc: 1300
+    cash: 5643                 # 2,500 + 3,143
+    total_debt: 5462           # 999 current + 4,463 noncurrent
+    guidance_nq_revenue_low: 2600     # Q4 FY2027 subscription
+    guidance_nq_revenue_high: 2600
+    guidance_fy_revenue_low: 9958     # FY2027 subscription (raised)
+    guidance_fy_revenue_high: 9958

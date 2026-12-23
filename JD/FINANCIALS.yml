@@ -7,11 +7,15 @@
 #     all fundamentals to USD on the fly. Prices from NASDAQ (USD per ADS).
 #   - 1 ADS = 2 ordinary shares. shares_outstanding stores millions of ADS
 #     (= ordinary shares / 2), matching the NASDAQ price quoted per ADS.
-#   - CAPEX: JD breaks out two lines in their FCF reconciliation:
+#   - CAPEX: JD breaks out two lines in their FCF reconciliation (through Q2-2026):
 #       ytd_capex_ppe   = "Capital expenditures for development properties"
 #                         (logistics infrastructure, warehouses, land use rights)
 #       ytd_capex_other = "Other capital expenditures"
 #                         (HQ construction, tech equipment, software, etc.)
+#     Starting Q3-2026, JD stopped splitting capex and reports a single combined
+#     "Capital expenditures, net of related sales proceeds" line; we book the
+#     incremental combined Q3 capex into ytd_capex_ppe and hold ytd_capex_other
+#     flat at H1 so total capex, strict FCF, and TTM FCF remain exact.
 #     company FCF = OCF − capex_ppe; strict FCF = OCF − capex_ppe − capex_other.
 #     JD's own reported FCF additionally adjusts for consumer financing receivables
 #     (typically ±1–2 B RMB); our strict FCF omits that adjustment.
@@ -251,3 +255,19 @@ quarters:
     ytd_sbc: 1979
     cash: 89068
     total_debt: 69892               # 3,534 ST + 13,555 current + 16,607 senior notes + 36,196 LT
+
+  - id: q3-2026
+    end_date: 2026-09-30
+    report_date: 2026-11-17
+    announce_date: 2026-11-17
+    announce_session: pre-open
+    revenue: 309593
+    shares_outstanding: 1346        # 2,691M ordinary outstanding / 2
+    shares_short: 20.541
+    short_settlement_date: 2026-09-30
+    ytd_operating_cf: 19565
+    ytd_capex_ppe: 11546            # H1 6,015 + Q3 combined 5,531 (no split in Q3-2026)
+    ytd_capex_other: 4568           # unchanged from H1; 9M total capex = 16,114
+    ytd_sbc: 3343
+    cash: 82637
+    total_debt: 73667               # 7,226 ST + 13,422 current + 16,535 senior notes + 36,484 LT

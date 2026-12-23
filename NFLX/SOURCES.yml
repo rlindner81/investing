@@ -120,3 +120,11 @@ _meta:
   letter: https://www.sec.gov/Archives/edgar/data/1065280/000106528026000211/ex991_q226.htm
   letter_type: 8-K
   transcript: https://stockanalysis.com/stocks/nflx/transcripts/650439-q2-2026/
+'2026-10-21':
+  quarter: q3-2026
+  period_end: '2026-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/1065280/000106528026000291/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1065280/000106528026000290/ex991_q326.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/nflx/transcripts/709778-q3-2026/

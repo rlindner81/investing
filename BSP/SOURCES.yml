@@ -10,3 +10,11 @@ _meta:
   letter: https://www.sec.gov/Archives/edgar/data/2004711/000200471126000011/bsp_ex99-1.htm
   letter_type: 6-K
   transcript: https://stockanalysis.com/stocks/bsp/transcripts/717329-q2-2026/
+'2026-11-19':
+  quarter: q3-2026
+  period_end: '2026-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/2004711/000200471126000027/
+  report_type: 6-K
+  letter: https://www.sec.gov/Archives/edgar/data/2004711/000200471126000027/bsp_ex99-1.htm
+  letter_type: 6-K
+  transcript: https://stockanalysis.com/stocks/bsp/transcripts/732506-q3-2026/

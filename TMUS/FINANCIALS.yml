@@ -316,3 +316,21 @@ quarters:
     total_debt: 84621
     guidance_nq_hint: not-guided
     guidance_fy_hint: ebitda-only     # FY2026 Core Adj. EBITDA 37,100–37,500; Adj. FCF 18,400–18,800
+
+  - id: q3-2026
+    end_date: 2026-09-30
+    report_date: 2026-10-28
+    announce_date: 2026-10-28
+    announce_session: after-close     # 8-K item 2.02 accepted 2026-10-28 20:02 UTC = 16:02 ET
+    revenue: 23584
+    shares_outstanding: 1062.845
+    shares_short: 14.321
+    short_settlement_date: 2026-09-30
+    ytd_operating_cf: 22063
+    ytd_capex_ppe: 7596
+    ytd_capex_spectrum: 834
+    ytd_sbc: 620
+    cash: 5620
+    total_debt: 83666
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: ebitda-only     # FY2026 Core Adj. EBITDA 37,350–37,450; Adj. FCF 18,700–18,800
