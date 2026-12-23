@@ -1,0 +1,287 @@
+# GOOGL (Alphabet Inc.) — figures for multiple calculations.
+# Fiscal year = calendar year. All monetary values in USD MILLIONS
+#   (Alphabet reports its income statement, balance sheet, and share counts in millions).
+# Source: SEC reports and 8-K earnings releases under GOOGL/quarters/.
+# See AGENTS.md → "Valuation Multiples".
+#
+# Notes specific to GOOGL:
+#   - 20-for-1 stock split was effective July 2022 (prior to this dataset), so all
+#     share counts here are already on the current post-split basis.
+#   - shares_outstanding is the point-in-time total across Class A + Class B + Class C
+#     at quarter end from the balance sheet parenthetical (in millions).
+#   - Only capitalized line in investing is "Purchases of property and equipment", so
+#     `company` and `strict` FCF differ only by SBC (ytd_sbc supplied).
+#   - cash = "Total cash, cash equivalents, and marketable securities" on the balance
+#     sheet (liquid corporate treasury reserves, ~$265B at Q3-2026). total_debt =
+#     "Long-term debt" (no separate short-term debt line on the balance sheet). Note
+#     that in 2026 Alphabet also issued $18.0B of 6.25% mandatory convertible preferred
+#     stock recorded in stockholders' equity (not included in total_debt).
+#   - Q4 has no standalone income-statement column in the 10-K; revenue is computed
+#     as FY total − 9-month YTD (verified against the Q4 8-K earnings release).
+#   - GUIDANCE: Alphabet does not issue quarterly or full-year revenue guidance
+#     (management only guides CapEx qualitatively/quantitatively on earnings calls).
+#     All quarters carry guidance_nq_hint / guidance_fy_hint: not-guided.
+#   - Announcement timing: Alphabet consistently furnishes its Item 2.02 8-K earnings
+#     release after market close (~16:01 ET), one day before the 10-Q/10-K filing.
+
+unit: millions
+
+quarters:
+  # --- FY2023: reach-back year (out of display window; feeds FY2024 TTM base) ---
+  - id: q1-2023
+    end_date: 2023-03-31
+    report_date: 2023-04-26
+    announce_date: 2023-04-25
+    announce_session: after-close
+    revenue: 69787
+    shares_outstanding: 12722
+    shares_short: 41.645
+    short_settlement_date: 2023-03-31
+    ytd_operating_cf: 23509
+    ytd_capex_ppe: 6289
+    ytd_sbc: 5284
+    cash: 115102
+    total_debt: 13697
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  - id: q2-2023
+    end_date: 2023-06-30
+    report_date: 2023-07-26
+    announce_date: 2023-07-25
+    announce_session: after-close
+    revenue: 74604
+    shares_outstanding: 12629
+    shares_short: 51.69
+    short_settlement_date: 2023-06-30
+    ytd_operating_cf: 52175
+    ytd_capex_ppe: 13177
+    ytd_sbc: 11058
+    cash: 118332
+    total_debt: 13705
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  - id: q3-2023
+    end_date: 2023-09-30
+    report_date: 2023-10-25
+    announce_date: 2023-10-24
+    announce_session: after-close
+    revenue: 76693
+    shares_outstanding: 12541
+    shares_short: 42.504
+    short_settlement_date: 2023-09-29
+    ytd_operating_cf: 82831
+    ytd_capex_ppe: 21232
+    ytd_sbc: 16801
+    cash: 119935
+    total_debt: 13781
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  - id: q4-2023
+    end_date: 2023-12-31
+    report_date: 2024-01-31
+    announce_date: 2024-01-30
+    announce_session: after-close
+    revenue: 86310              # FY2023 307,394 − 9mo 221,084 (matches 8-K)
+    shares_outstanding: 12460
+    shares_short: 48.242
+    short_settlement_date: 2023-12-29
+    ytd_operating_cf: 101746    # full-year FY2023
+    ytd_capex_ppe: 32251
+    ytd_sbc: 22460
+    cash: 110916
+    total_debt: 13253
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  # --- FY2024 ---
+  - id: q1-2024
+    end_date: 2024-03-31
+    report_date: 2024-04-26
+    announce_date: 2024-04-25
+    announce_session: after-close
+    revenue: 80539
+    shares_outstanding: 12381
+    shares_short: 56.577
+    short_settlement_date: 2024-03-28
+    ytd_operating_cf: 28848
+    ytd_capex_ppe: 12012
+    ytd_sbc: 5264
+    cash: 108090
+    total_debt: 13228
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  - id: q2-2024
+    end_date: 2024-06-30
+    report_date: 2024-07-24
+    announce_date: 2024-07-23
+    announce_session: after-close
+    revenue: 84742
+    shares_outstanding: 12322
+    shares_short: 70.084
+    short_settlement_date: 2024-06-28
+    ytd_operating_cf: 55488
+    ytd_capex_ppe: 25198
+    ytd_sbc: 11129
+    cash: 100725
+    total_debt: 13238
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  - id: q3-2024
+    end_date: 2024-09-30
+    report_date: 2024-10-30
+    announce_date: 2024-10-29
+    announce_session: after-close
+    revenue: 88268
+    shares_outstanding: 12264
+    shares_short: 71.087
+    short_settlement_date: 2024-09-30
+    ytd_operating_cf: 86186
+    ytd_capex_ppe: 38259
+    ytd_sbc: 16975
+    cash: 93230
+    total_debt: 12297
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  - id: q4-2024
+    end_date: 2024-12-31
+    report_date: 2025-02-05
+    announce_date: 2025-02-04
+    announce_session: after-close
+    revenue: 96469              # FY2024 350,018 − 9mo 253,549 (matches 8-K)
+    shares_outstanding: 12211
+    shares_short: 65.559
+    short_settlement_date: 2024-12-31
+    ytd_operating_cf: 125299    # full-year FY2024
+    ytd_capex_ppe: 52535
+    ytd_sbc: 22785
+    cash: 95657
+    total_debt: 10883
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  # --- FY2025 ---
+  - id: q1-2025
+    end_date: 2025-03-31
+    report_date: 2025-04-25
+    announce_date: 2025-04-24
+    announce_session: after-close
+    revenue: 90234
+    shares_outstanding: 12155
+    shares_short: 67.327
+    short_settlement_date: 2025-03-31
+    ytd_operating_cf: 36150
+    ytd_capex_ppe: 17197
+    ytd_sbc: 5516
+    cash: 95328
+    total_debt: 10886
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  - id: q2-2025
+    end_date: 2025-06-30
+    report_date: 2025-07-24
+    announce_date: 2025-07-23
+    announce_session: after-close
+    revenue: 96428
+    shares_outstanding: 12104
+    shares_short: 76.516
+    short_settlement_date: 2025-06-30
+    ytd_operating_cf: 63897
+    ytd_capex_ppe: 39643
+    ytd_sbc: 11514
+    cash: 95148
+    total_debt: 23607
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  - id: q3-2025
+    end_date: 2025-09-30
+    report_date: 2025-10-30
+    announce_date: 2025-10-29
+    announce_session: after-close
+    revenue: 102346
+    shares_outstanding: 12077
+    shares_short: 59.536
+    short_settlement_date: 2025-09-30
+    ytd_operating_cf: 112311
+    ytd_capex_ppe: 63596
+    ytd_sbc: 17882
+    cash: 98496
+    total_debt: 21607
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  - id: q4-2025
+    end_date: 2025-12-31
+    report_date: 2026-02-05
+    announce_date: 2026-02-04
+    announce_session: after-close
+    revenue: 113828             # FY2025 402,836 − 9mo 289,008 (matches 8-K)
+    shares_outstanding: 12088
+    shares_short: 82.67
+    short_settlement_date: 2025-12-31
+    ytd_operating_cf: 164713    # full-year FY2025
+    ytd_capex_ppe: 91447
+    ytd_sbc: 24953
+    cash: 126843
+    total_debt: 46547
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  # --- FY2026 ---
+  - id: q1-2026
+    end_date: 2026-03-31
+    report_date: 2026-04-30
+    announce_date: 2026-04-29
+    announce_session: after-close
+    revenue: 109896
+    shares_outstanding: 12116
+    shares_short: 79.661
+    short_settlement_date: 2026-03-31
+    ytd_operating_cf: 45790
+    ytd_capex_ppe: 35674
+    ytd_sbc: 6751
+    cash: 126840
+    total_debt: 77501
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  - id: q2-2026
+    end_date: 2026-06-30
+    report_date: 2026-07-23
+    announce_date: 2026-07-22
+    announce_session: after-close
+    revenue: 119796
+    shares_outstanding: 12230
+    shares_short: 85.86
+    short_settlement_date: 2026-06-30
+    ytd_operating_cf: 84859
+    ytd_capex_ppe: 80598
+    ytd_sbc: 14708
+    cash: 242474
+    total_debt: 98165
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided
+
+  - id: q3-2026
+    end_date: 2026-09-30
+    report_date: 2026-10-29
+    announce_date: 2026-10-28
+    announce_session: after-close
+    revenue: 127577
+    shares_outstanding: 12294
+    shares_short: 80.392
+    short_settlement_date: 2026-09-30
+    ytd_operating_cf: 127149
+    ytd_capex_ppe: 131953
+    ytd_sbc: 23338
+    cash: 265098
+    total_debt: 125102
+    guidance_nq_hint: not-guided
+    guidance_fy_hint: not-guided

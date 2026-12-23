@@ -1,0 +1,130 @@
+_meta:
+  cik: '0001652044'
+'2026-10-29':
+  quarter: q3-2026
+  period_end: '2026-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/712854-q3-2026/
+'2026-07-23':
+  quarter: q2-2026
+  period_end: '2026-06-30'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/657320-q2-2026/
+'2026-04-30':
+  quarter: q1-2026
+  period_end: '2026-03-31'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000048/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/551989-q1-2026/
+'2026-02-05':
+  quarter: q4-2025
+  period_end: '2025-12-31'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/
+  report_type: 10-K
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/396697-q4-2025/
+'2025-10-30':
+  quarter: q3-2025
+  period_end: '2025-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204425000091/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204425000087/googexhibit991q32025.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/366282-q3-2025/
+'2025-07-24':
+  quarter: q2-2025
+  period_end: '2025-06-30'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204425000062/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204425000056/googexhibit991q22025.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/338340-q2-2025/
+'2025-04-25':
+  quarter: q1-2025
+  period_end: '2025-03-31'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204425000043/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204425000040/googexhibit991q12025.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/312617-q1-2025/
+'2025-02-05':
+  quarter: q4-2024
+  period_end: '2024-12-31'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/
+  report_type: 10-K
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204425000010/googexhibit991q42024.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/239197-q4-2024/
+'2024-10-30':
+  quarter: q3-2024
+  period_end: '2024-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204424000118/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204424000115/googexhibit991q32024.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/215117-q3-2024/
+'2024-07-24':
+  quarter: q2-2024
+  period_end: '2024-06-30'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204424000079/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204424000076/googexhibit991q22024.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/188470-q2-2024/
+'2024-04-26':
+  quarter: q1-2024
+  period_end: '2024-03-31'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204424000053/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204424000047/googexhibit991q12024.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/163749-q1-2024/
+'2024-01-31':
+  quarter: q4-2023
+  period_end: '2023-12-31'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/
+  report_type: 10-K
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204424000014/googexhibit991q42023.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/122740-q4-2023/
+'2023-10-25':
+  quarter: q3-2023
+  period_end: '2023-09-30'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204423000094/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204423000088/googexhibit991q32023.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/84943-q3-2023/
+'2023-07-26':
+  quarter: q2-2023
+  period_end: '2023-06-30'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204423000070/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204423000067/googexhibit991q22023.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/65045-q2-2023/
+'2023-04-26':
+  quarter: q1-2023
+  period_end: '2023-03-31'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204423000045/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204423000041/googexhibit991q12023.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/51942-q1-2023/
+'2023-02-03':
+  quarter: q4-2022
+  period_end: '2022-12-31'
+  report: https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/
+  report_type: 10-K
+  letter: https://www.sec.gov/Archives/edgar/data/1652044/000165204423000013/googexhibit991q42022.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/googl/transcripts/39277-q4-2022/
