@@ -34,7 +34,6 @@ import io
 from contextlib import redirect_stdout
 from dataclasses import dataclass
 from datetime import date, datetime, time
-from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -43,11 +42,10 @@ from rich.table import Table
 from yfinance.exceptions import YFException, YFRateLimitError
 
 from investing.fetch_prices import fetch_ticker
-from investing.lib import get_logger, setup_logging
+from investing.lib import REPO_ROOT, get_logger, setup_logging
 
 log = get_logger(__name__)
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
 HOURLY_DIR = REPO_ROOT / "prices" / "hourly"
 DAILY_DIR = REPO_ROOT / "prices" / "daily"
 ET = ZoneInfo("America/New_York")

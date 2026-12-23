@@ -12,7 +12,6 @@ Usage:
 """
 
 import re
-import sys
 import math
 import argparse
 from datetime import date, timedelta
@@ -43,7 +42,6 @@ console = Console()
 
 
 def load_prices(ticker: str, auto_fetch: bool = False) -> pd.DataFrame | None:
-    from datetime import date as date_
     path = PRICES_DAILY / f"{ticker}.csv"
     if not path.exists():
         if auto_fetch:
@@ -55,7 +53,7 @@ def load_prices(ticker: str, auto_fetch: bool = False) -> pd.DataFrame | None:
             return None
     elif auto_fetch:
         last = load_last_date(path, "Date")
-        if last is not None and last < date_.today() - timedelta(days=1):
+        if last is not None and last < date.today() - timedelta(days=1):
             fetch_ticker(ticker, prices_dir=PRICES_DAILY, interval="1d", prepost=False, quiet=True)
     df = pd.read_csv(path, index_col="Date", parse_dates=True)
     return df[~df.index.duplicated(keep="last")]
@@ -85,21 +83,6 @@ def fmt_price(v: float) -> str:
     if v >= 10:
         return f"{v:4.1f}"
     return f"{v:4.2f}"
-
-
-def trend_label(a: float, b: float, c: float, tol: float = 0.005) -> str:
-    """↑/↓/~ for the sequence a→b→c (used by heuristics)."""
-    def cmp(x: float, y: float) -> int:
-        denom = max(abs(x), abs(y))
-        if denom == 0:
-            return 0
-        diff = abs(x - y) / denom
-        if diff < tol: return 0
-        return 1 if x > y else -1
-    d1, d2 = cmp(a, b), cmp(b, c)
-    if (d1 == 1 and d2 == -1) or (d1 == -1 and d2 == 1): return "~"
-    if d1 >= 0 and d2 >= 0: return "↑"
-    return "↓"
 
 
 def pair_arrows(a: float, b: float, c: float, tol: float = 0.005) -> tuple[str, str]:

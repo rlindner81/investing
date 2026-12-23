@@ -60,20 +60,6 @@ STATE_DB = TWEETS_DIR / "scweet_state.db"
 # latest tweets from the ledger instead. Overridable per-run via --cooldown.
 DEFAULT_COOLDOWN_MIN = 60
 
-# The fields we persist per tweet. Scweet returns more (raw, media, ...); we keep
-# a stable, readable subset — tweet_id is the dedup key.
-LEDGER_FIELDS = (
-    "tweet_id",
-    "timestamp",
-    "screen_name",
-    "name",
-    "text",
-    "likes",
-    "retweets",
-    "comments",
-    "tweet_url",
-)
-
 
 # ---------------------------------------------------------------------------
 # Ledger — append-only JSONL keyed on tweet_id

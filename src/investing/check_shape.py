@@ -87,7 +87,15 @@ import numpy as np
 from rich.console import Console
 from rich.table import Table
 
-from investing.lib import REPO_ROOT, get_logger, setup_logging
+from investing.lib import (
+    REPO_ROOT,
+    fmt_px as _fmt_px,
+    fmt_rel as _fmt_rel,
+    fmt_vol as _fmt_vol,
+    get_logger,
+    setup_logging,
+    shade_vol as _shade_vol,
+)
 
 log = get_logger(__name__)
 
@@ -876,28 +884,6 @@ def _proj(match: Match, query: Series) -> tuple[np.ndarray, np.ndarray, np.ndarr
     return win_px, win_vol, fut_px, fut_vol
 
 
-def _fmt_px(x: float) -> str:
-    return "[dim]·[/]" if not np.isfinite(x) else f"{x:.2f}"
-
-
-def _fmt_vol(x: float) -> str:
-    if not np.isfinite(x):
-        return "[dim]·[/]"
-    if abs(x) >= 1e6:
-        return f"{x / 1e6:.1f}M"
-    if abs(x) >= 1e3:
-        return f"{x / 1e3:.0f}K"
-    return f"{x:.0f}"
-
-
-def _fmt_rel(x: float) -> str:
-    """Signed percent return, coloured by direction; · for a missing/NaN bar."""
-    if not np.isfinite(x):
-        return "[dim]·[/]"
-    color = "green" if x > 0 else "red" if x < 0 else "dim"
-    return f"[{color}]{x:+.1%}[/]"
-
-
 def _rel_cells(values: np.ndarray | None, base: float | None) -> list[str]:
     """Percent return of each raw close in `values` vs `base` (this row's bar 0).
     `base` None or non-positive → all cells blank. Bar 0 itself reads +0%."""
@@ -937,12 +923,6 @@ def _fmt_transform(tf: tuple[float, float] | None, offset_fmt=None) -> str:
     sign = "+" if offset >= 0 else "−"
     body = offset_fmt(abs(offset)) if offset_fmt else f"{abs(offset):.3g}"
     return f"[dim]×{gain:.3g} {sign}{body}[/]"
-
-
-def _shade_vol(cell: str) -> str:
-    # Render vol numbers dimmed — same shade as the date in each row label — so
-    # they sit visually below the (brighter) price row above them.
-    return cell if cell.startswith("[dim]") else f"[dim]{cell}[/]"
 
 
 def report(query: Series, results: list[Match], stats: dict, args) -> None:

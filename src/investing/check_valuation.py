@@ -21,7 +21,6 @@ Tickers without a FINANCIALS.yml fall back to yfinance's own figures, clearly
 flagged as such.
 
 Usage:
-  uv run check-valuation              # all stocks in TICKERS.yml
   uv run check-valuation ODD BARK     # specific tickers
   uv run check-valuation NVDA         # ad-hoc ticker (yfinance fallback)
 """
@@ -117,14 +116,6 @@ def fy_token(qid: str) -> str | None:
     """The fiscal-year label — the last run of digits in the id (e.g. q4-fy2026 → 2026)."""
     m = re.findall(r"(\d{4})", qid)
     return m[-1] if m else None
-
-
-def next_period(qid: str) -> tuple[str, str]:
-    """Forward full-year and next-quarter labels relative to the latest reported quarter."""
-    fy, qn = int(fy_token(qid)), q_num(qid)
-    if qn == 4:
-        return f"FY-{fy + 1}", f"Q1-{fy + 1}"
-    return f"FY-{fy}", f"Q{qn + 1}-{fy}"
 
 
 def prior_year_id(qid: str) -> str:
@@ -295,7 +286,7 @@ def fy_col(quarters: list[dict], fy: str, keys: list[str]) -> dict:
         "report_date": as_date(q4.get("report_date")) if q4 else None,
         # at year-end the trailing window IS the full year
         "ttm": {"rev": revenue, "ocf": ocf, "ppe": ppe, "capex_total": total, "sbc": sbc},
-        "guid_fy": guid, "guid_fy_withdrawn": False, "est_fy": est,
+        "guid_fy": guid, "est_fy": est,
     }
 
 
@@ -508,7 +499,7 @@ def compute_yfinance(ticker: str) -> dict:
     fcf = info.get("freeCashflow")
     return {
         "ticker": ticker, "source": "yahoo", "price": info.get("currentPrice"),
-        "mult": 1, "mktcap": mktcap, "cols": [], "forward": {}, "as_of": "yahoo TTM",
+        "mult": 1, "mktcap": mktcap, "cols": [], "as_of": "yahoo TTM",
         "ttm": {"revenue": rev, "fcf_co": fcf},
         "rev_ttm": rev,
         "ps": mktcap / rev if mktcap and rev else None,
@@ -634,7 +625,6 @@ def render_ticker(r: dict) -> None:
         table.add_column(c["id"], justify="right", min_width=12,
                          header_style=agg if c.get("is_fy") else None)
 
-    blank = ["" for _ in cols]
     # `company` and `strict` FCF differ only when there's capex beyond PP&E
     two_fcf = any(k != "ytd_capex_ppe" for k in r.get("capex_keys", []))
     has_sbc = any(c.get("sbc") is not None for c in cols) or ttm.get("sbc") is not None

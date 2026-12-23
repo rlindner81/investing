@@ -189,7 +189,7 @@ def get_statement_files(cik: str, accession: str) -> list[tuple[str, str, str]]:
     accn_nodash = accession.replace("-", "")
     cik_int = int(cik)
     url = f"{EDGAR_ARCHIVE}/{cik_int}/{accn_nodash}/FilingSummary.xml"
-    print(f"  Fetching filing index (XBRL)...")
+    print("  Fetching filing index (XBRL)...")
     time.sleep(REQUEST_DELAY)
     xml_text = fetch_text(url)
     if not xml_text:
@@ -258,19 +258,7 @@ def r_file_to_markdown(html: str) -> str:
     table_m = re.search(r'<table[^>]*class="report"[^>]*>(.*?)</table>', html, re.DOTALL | re.IGNORECASE)
     if table_m:
         html = table_m.group(1)
-
-    rows_md: list[list[str]] = []
-    for tr_m in re.finditer(r"<tr[^>]*>(.*?)</tr>", html, re.DOTALL | re.IGNORECASE):
-        cells: list[str] = []
-        for cell_m in re.finditer(r"<t([dh])([^>]*)>(.*?)</t\1>", tr_m.group(1), re.DOTALL | re.IGNORECASE):
-            attrs, inner = cell_m.group(2), cell_m.group(3)
-            text = _cell_text(inner)
-            colspan = int(m.group(1)) if (m := re.search(r'colspan="(\d+)"', attrs)) else 1
-            cells.extend([text] * colspan)
-        if any(c.strip() for c in cells):
-            rows_md.append(cells)
-
-    return _rows_to_markdown(rows_md)
+    return table_html_to_markdown(html)
 
 
 def fetch_r_statement(cik: str, accession: str, r_filename: str) -> str | None:
@@ -604,7 +592,7 @@ def download_report(ticker: str, date: str, quarter: str, report_path: Path,
     statements: dict[str, str] = {}
 
     if form_type == "6-K":
-        print(f"  Locating press release exhibit...")
+        print("  Locating press release exhibit...")
         exhibit_url = find_6k_exhibit(cik, accession)
         if not exhibit_url:
             print("  FAILED: no ex99 exhibit found in 6-K")

@@ -28,9 +28,7 @@ from datetime import datetime
 
 from dateutil.relativedelta import relativedelta
 
-from investing.lib import REPO_ROOT, load_sources, get_logger, setup_logging
-
-log = get_logger(__name__)
+from investing.lib import REPO_ROOT, load_sources, setup_logging
 from investing.fetch_sources import (
     EDGAR_ARCHIVE,
     EDGAR_DATA,

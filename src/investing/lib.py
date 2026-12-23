@@ -1,4 +1,5 @@
 import logging
+import math
 import os
 import re
 from datetime import date, datetime
@@ -74,3 +75,29 @@ def escape_markdown(text: str) -> str:
     text = re.sub(r"(?<!\\)\$", r"\\$", text)
     text = re.sub(r"(?<!\\)~", r"\\~", text)
     return text
+
+
+def fmt_px(x: float) -> str:
+    return "[dim]·[/]" if not math.isfinite(x) else f"{x:.2f}"
+
+
+def fmt_vol(x: float) -> str:
+    if not math.isfinite(x):
+        return "[dim]·[/]"
+    if abs(x) >= 1e6:
+        return f"{x / 1e6:.1f}M"
+    if abs(x) >= 1e3:
+        return f"{x / 1e3:.0f}K"
+    return f"{x:.0f}"
+
+
+def fmt_rel(x: float) -> str:
+    """Signed percent return, coloured by direction; · for a missing/NaN bar."""
+    if not math.isfinite(x):
+        return "[dim]·[/]"
+    color = "green" if x > 0 else "red" if x < 0 else "dim"
+    return f"[{color}]{x:+.1%}[/]"
+
+
+def shade_vol(cell: str) -> str:
+    return cell if cell.startswith("[dim]") else f"[dim]{cell}[/]"

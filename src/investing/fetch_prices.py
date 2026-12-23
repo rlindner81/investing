@@ -12,13 +12,11 @@ the missing tail is appended — unless a split occurred since the last stored
 date, in which case the full file is re-downloaded so prices stay consistent.
 
 Usage:
-  uv run fetch-prices                   # both daily and hourly, all tickers from TICKERS.yml
-  uv run fetch-prices --daily           # daily only
-  uv run fetch-prices --hourly          # hourly only
-  uv run fetch-prices SPY QQQ           # both, specific tickers
-  uv run fetch-prices --hourly SPY QQQ  # hourly only, specific tickers
+  uv run fetch-prices SPY QQQ           # both daily and hourly, specific tickers
+  uv run fetch-prices --daily SPY QQQ   # daily only
+  uv run fetch-prices --hourly SPY QQQ  # hourly only
 
-Naming a tracked stock also fetches its benchmarks (from TICKERS.yml), so a
+Naming a tracked stock also fetches its benchmarks (from tickers.yml), so a
 subsequent `check-price <stock>` finds every file it needs already present.
 """
 

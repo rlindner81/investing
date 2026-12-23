@@ -27,18 +27,25 @@ import csv
 from bisect import bisect_left
 from dataclasses import dataclass
 from datetime import date
-from pathlib import Path
 
 import numpy as np
 import yaml
 from rich.console import Console
 from rich.table import Table
 
-from investing.lib import as_date, get_logger, setup_logging
+from investing.lib import (
+    REPO_ROOT,
+    as_date,
+    fmt_px as _fmt_px,
+    fmt_rel as _fmt_rel,
+    fmt_vol as _fmt_vol,
+    get_logger,
+    setup_logging,
+    shade_vol as _shade_vol,
+)
 
 log = get_logger(__name__)
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
 PRICES_DIR = REPO_ROOT / "prices" / "daily"
 console = Console()
 
@@ -157,35 +164,6 @@ def reaction_offset(q: Quarter) -> int:
     return 1 if q.session == "after-close" else 0
 
 
-# ---------------------------------------------------------------------------
-# Formatting (mirrors check_shape's px / rel px / vol cell style)
-# ---------------------------------------------------------------------------
-
-def _fmt_px(x: float) -> str:
-    return "[dim]·[/]" if not np.isfinite(x) else f"{x:.2f}"
-
-
-def _fmt_vol(x: float) -> str:
-    if not np.isfinite(x):
-        return "[dim]·[/]"
-    if abs(x) >= 1e6:
-        return f"{x / 1e6:.1f}M"
-    if abs(x) >= 1e3:
-        return f"{x / 1e3:.0f}K"
-    return f"{x:.0f}"
-
-
-def _fmt_rel(x: float) -> str:
-    if not np.isfinite(x):
-        return "[dim]·[/]"
-    color = "green" if x > 0 else "red" if x < 0 else "dim"
-    return f"[{color}]{x:+.1%}[/]"
-
-
-def _shade_vol(cell: str) -> str:
-    return cell if cell.startswith("[dim]") else f"[dim]{cell}[/]"
-
-
 def _window(arr: np.ndarray, center: int, before: int, after: int) -> np.ndarray:
     """Slice `arr` at offsets -before..+after around `center`, padding out-of-range
     positions with NaN so every row is the same width."""
@@ -295,11 +273,11 @@ def report(ticker: str, prices: Prices, quarters: list[Quarter], args) -> None:
 
     console.print(table)
     console.print(
-        f"[dim]Day 0 = the announcement bar (announce_date close, or first trading "
-        f"day after). rel px is the % return vs the last pre-news close, starting "
-        f"on the reaction bar — day 0 for a pre-open/intraday release, day +1 for "
-        f"an after-close one. A →date on the second label line marks an "
-        f"announcement on a non-trading day.[/]\n"
+        "[dim]Day 0 = the announcement bar (announce_date close, or first trading "
+        "day after). rel px is the % return vs the last pre-news close, starting "
+        "on the reaction bar — day 0 for a pre-open/intraday release, day +1 for "
+        "an after-close one. A →date on the second label line marks an "
+        "announcement on a non-trading day.[/]\n"
     )
 
 
