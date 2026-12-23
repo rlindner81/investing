@@ -5,9 +5,14 @@ Review a single ticker: valuation multiples, price/volume technicals, and a fres
 
 ## Arguments
 
-`$ARGUMENTS` — the ticker symbol to review (e.g. `ODD`, `BARK`, `GTBIF`).
+`$ARGUMENTS` — one or more ticker symbols to review (e.g. `ODD`, `BARK`, `GTBIF`).
 
-Call this skill as: `/review-ticker <TICKER>`
+Call this skill as: `/review-ticker <TICKER> [<TICKER> ...]`
+
+**Multi-ticker rule:** If more than one ticker is requested, **spawn one separate
+agent per ticker by default** (in parallel) so valuation, price/volume technicals,
+and news/catalyst research never cross-pollinate between stocks. With a single
+ticker, run inline.
 
 ---
 

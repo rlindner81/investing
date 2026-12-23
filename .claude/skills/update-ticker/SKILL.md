@@ -5,9 +5,16 @@ Update an already-onboarded ticker with any earnings reported since it was last 
 
 ## Arguments
 
-`$ARGUMENTS` — the ticker symbol to update (e.g. `NFLX`, `ODD`, `JD`).
+`$ARGUMENTS` — one or more ticker symbols to update (e.g. `NFLX`, `ODD`, `JD`).
 
-Call this skill as: `/update-ticker <TICKER>`
+Call this skill as: `/update-ticker <TICKER> [<TICKER> ...]`
+
+**Multi-ticker rule:** If more than one ticker is requested (or when updating all
+tracked stocks), **spawn one separate agent per ticker by default** (in parallel,
+batched e.g. 5 at a time to respect SEC EDGAR / stockanalysis / yfinance rate limits)
+so each ticker runs in a clean context with zero cross-pollution. Each agent touches
+only its own `<TICKER>/` directory (and `prices/daily/<TICKER>.csv` via `fetch-prices`).
+With a single ticker, run inline.
 
 This is the incremental counterpart to `/onboard-ticker`. Onboarding builds the whole
 history back to q1-2023; **update fills only the gap** between the newest quarter

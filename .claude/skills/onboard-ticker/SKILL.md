@@ -5,10 +5,16 @@ Onboard a brand-new ticker end to end: create its directory, discover SEC filing
 
 ## Arguments
 
-`$ARGUMENTS` — the ticker symbol to onboard (e.g. `RDDT`, `CHWY`, `DUOL`). Optionally
-followed by the company's full name if the symbol is ambiguous.
+`$ARGUMENTS` — one or more ticker symbols to onboard (e.g. `RDDT`, `CHWY`, `DUOL`).
+Optionally followed by the company's full name if the symbol is ambiguous.
 
-Call this skill as: `/onboard-ticker <TICKER>`
+Call this skill as: `/onboard-ticker <TICKER> [<TICKER> ...]`
+
+**Multi-ticker rule:** If more than one ticker is requested, **spawn one separate
+agent per ticker by default** (in parallel, batched e.g. 5 at a time for API rate
+limits) to avoid context cross-pollution. Have the coordinator apply or serialize the
+shared `tickers.yml` registrations (Step 5) so parallel agents do not overwrite each
+other's edits. With a single ticker, run inline.
 
 Reference implementations to match for depth and conventions: **SNAP** (calendar
 fiscal year, next-quarter-only guidance) and **BARK** (March fiscal-year end,

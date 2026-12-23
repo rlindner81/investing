@@ -6,6 +6,14 @@ This file provides guidance to coding agents when working with code in this repo
 
 This is an investment research repository. Each ticker gets its own top-level directory containing structured markdown files that document the company's business, management, and quarterly earnings results.
 
+## Multi-Ticker Isolation (One Agent Per Stock)
+
+Whenever a task involves **more than one stock** (updating earnings, reviewing, onboarding, pre-earnings planning, deep-dive research, or cross-stock analysis), **break out the per-ticker work into separate agents by default** — one agent per ticker, with no shared ticker context between them.
+
+- **Why:** Prevents context cross-pollution (mixing up revenue figures, fiscal-year conventions, currencies, guidance cadences, or narratives across companies) and keeps each agent's edits scoped strictly to its own `<TICKER>/` directory (plus `prices/daily/<TICKER>.csv` when refreshing prices).
+- **Orchestration:** The parent/coordinator handles discovery/triage, spawns one agent per ticker (in parallel, batched e.g. 5 at a time when hitting SEC EDGAR / stockanalysis / yfinance rate limits), and aggregates or compares the per-ticker summaries once they finish. If multiple tickers must edit a shared root file (such as `tickers.yml`), let the coordinator apply those shared edits or serialize them.
+- **When inline is fine:** Single-ticker tasks run inline, and purely mechanical single-command checks (e.g. `uv run check-valuation ODD BARK`) do not need separate agents.
+
 ## Directory Structure Per Ticker
 
 ```

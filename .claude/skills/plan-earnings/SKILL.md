@@ -29,8 +29,9 @@ non-calendar fiscal years too. Same rule for every ticker, no exceptions.
 
 ## Step 2 — Update and gather context (one agent per ticker)
 
-With more than one ticker, spawn one `general-purpose` agent per ticker in parallel,
-running in the background. With a single ticker, do it inline. Each agent:
+With more than one ticker, **spawn one separate agent per ticker by default** in
+parallel (batched e.g. 5 at a time if many tickers are requested) to avoid context
+cross-pollution between stocks. With a single ticker, do it inline. Each agent:
 
 1. Runs `/update-ticker <TICKER>` to fill any gap through the latest reported quarter.
    Never commit.
