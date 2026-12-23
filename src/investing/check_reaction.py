@@ -34,7 +34,7 @@ import yaml
 from rich.console import Console
 from rich.table import Table
 
-from investing.lib import get_logger, setup_logging
+from investing.lib import as_date, get_logger, setup_logging
 
 log = get_logger(__name__)
 
@@ -118,7 +118,7 @@ def load_quarters(ticker: str) -> list[Quarter]:
     missing: list[str] = []
     for q in data.get("quarters", []):
         qid = str(q.get("id", "?"))
-        ann = _as_date(q.get("announce_date"))
+        ann = as_date(q.get("announce_date"))
         session = q.get("announce_session")
         # A quarter that reported (has any date) must carry a valid announce pair.
         reported = ann is not None or q.get("report_date") is not None
@@ -134,17 +134,6 @@ def load_quarters(ticker: str) -> list[Quarter]:
         )
     out.sort(key=lambda x: x.anchor)
     return out
-
-
-def _as_date(v) -> date | None:
-    if isinstance(v, date):
-        return v
-    if isinstance(v, str):
-        try:
-            return date.fromisoformat(v[:10])
-        except ValueError:
-            return None
-    return None
 
 
 def bar_index(dates: list[date], target: date) -> int | None:

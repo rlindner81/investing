@@ -37,7 +37,7 @@ from rich.console import Console
 from rich.table import Table
 from yfinance.exceptions import YFException, YFRateLimitError
 
-from investing.lib import REPO_ROOT, get_logger, setup_logging
+from investing.lib import REPO_ROOT, as_date, get_logger, setup_logging
 from investing.fetch_prices import fetch_live_price
 
 log = get_logger(__name__)
@@ -95,14 +95,6 @@ def load_closes(ticker: str) -> list[tuple[date, float]] | None:
                 continue
     rows.sort()
     return rows or None
-
-
-def as_date(v) -> date | None:
-    if isinstance(v, date):
-        return v
-    if isinstance(v, str):
-        return date.fromisoformat(v[:10])
-    return None
 
 
 def close_on(closes: list[tuple[date, float]] | None, target: date | None) -> float | None:

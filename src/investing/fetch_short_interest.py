@@ -53,7 +53,7 @@ import yfinance as yf
 from rich.console import Console
 from rich.table import Table
 
-from investing.lib import REPO_ROOT, get_logger, setup_logging
+from investing.lib import REPO_ROOT, as_date, get_logger, setup_logging
 
 log = get_logger(__name__)
 console = Console()
@@ -81,34 +81,46 @@ IMPLAUSIBLE_PCT = 50.0
 def fetch_settlements(ticker: str) -> list[tuple[date, int]]:
     """Every (settlement_date, shares_short) FINRA has for `ticker`, oldest first.
 
-    The endpoint returns the full history since listing in one call — there is no
-    per-quarter URL to record, which is why this is a script and not a SOURCES.yml
-    entry. Responses are CSV despite the JSON request body.
+    Paginates in 1000-row chunks so long-listed tickers (>41 years of
+    semi-monthly settlements) are not silently truncated. Responses are CSV
+    despite the JSON request body.
     """
-    body = json.dumps({
-        "limit": 1000,
-        "compareFilters": [
-            {"fieldName": "symbolCode", "fieldValue": ticker, "compareType": "equal"}
-        ],
-    }).encode()
-    req = urllib.request.Request(FINRA_URL, data=body, headers=HEADERS, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            text = resp.read().decode("utf-8", "replace")
-    except urllib.error.HTTPError as e:
-        log.error("FINRA request for %s failed: HTTP %s %s", ticker, e.code, e.reason)
-        return []
-    except (urllib.error.URLError, TimeoutError) as e:
-        log.error("FINRA request for %s failed: %s", ticker, e)
-        return []
+    page_size = 1000
+    offset = 0
+    rows: list[tuple[date, int]] = []
 
-    rows = []
-    for r in csv.DictReader(io.StringIO(text)):
+    while True:
+        body = json.dumps({
+            "limit": page_size,
+            "offset": offset,
+            "compareFilters": [
+                {"fieldName": "symbolCode", "fieldValue": ticker, "compareType": "equal"}
+            ],
+        }).encode()
+        req = urllib.request.Request(FINRA_URL, data=body, headers=HEADERS, method="POST")
         try:
-            rows.append((date.fromisoformat(r["settlementDate"]),
-                         int(r["currentShortPositionQuantity"])))
-        except (ValueError, KeyError, TypeError):
-            continue
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                text = resp.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            log.error("FINRA request for %s failed: HTTP %s %s", ticker, e.code, e.reason)
+            return rows
+        except (urllib.error.URLError, TimeoutError) as e:
+            log.error("FINRA request for %s failed: %s", ticker, e)
+            return rows
+
+        page_count = 0
+        for r in csv.DictReader(io.StringIO(text)):
+            page_count += 1
+            try:
+                rows.append((date.fromisoformat(r["settlementDate"]),
+                             int(r["currentShortPositionQuantity"])))
+            except (ValueError, KeyError, TypeError):
+                continue
+
+        if page_count < page_size:
+            break
+        offset += page_size
+
     rows.sort()
     return rows
 
@@ -151,17 +163,6 @@ def split_ratio(splits: list[tuple[date, float]], settled: date) -> float:
         if eff > settled:
             ratio *= r
     return ratio
-
-
-def as_date(v) -> date | None:
-    if isinstance(v, date):
-        return v
-    if isinstance(v, str):
-        try:
-            return date.fromisoformat(v[:10])
-        except ValueError:
-            return None
-    return None
 
 
 def insert_fields(lines: list[str], updates: dict[str, tuple[int, date]]) -> list[str]:

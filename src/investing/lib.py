@@ -1,8 +1,10 @@
 import logging
 import os
+import re
+from datetime import date, datetime
+from pathlib import Path
 
 import yaml
-from pathlib import Path
 from rich.console import Console
 from rich.logging import RichHandler
 
@@ -52,3 +54,23 @@ def load_tickers_config() -> dict:
     path = REPO_ROOT / "tickers.yml"
     with path.open() as f:
         return yaml.safe_load(f) or {}
+
+
+def as_date(v) -> date | None:
+    if isinstance(v, datetime):
+        return v.date()
+    if isinstance(v, date):
+        return v
+    if isinstance(v, str):
+        try:
+            return date.fromisoformat(v[:10])
+        except ValueError:
+            return None
+    return None
+
+
+def escape_markdown(text: str) -> str:
+    """Escape bare `$` and `~` in markdown prose/tables (per AGENTS.md)."""
+    text = re.sub(r"(?<!\\)\$", r"\\$", text)
+    text = re.sub(r"(?<!\\)~", r"\\~", text)
+    return text

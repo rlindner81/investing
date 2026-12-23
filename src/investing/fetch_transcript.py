@@ -42,16 +42,17 @@ never overwrites an existing final file. Generic "Speaker 7" labels are a
 permanent source gap, not a preliminary marker.
 """
 
+import gzip
+import html as html_lib
 import re
 import sys
-import gzip
 import time
 import urllib.error
 import urllib.request
 import yaml
 from pathlib import Path
 
-from investing.lib import REPO_ROOT, load_sources, get_logger, setup_logging
+from investing.lib import REPO_ROOT, escape_markdown, get_logger, load_sources, setup_logging
 
 log = get_logger(__name__)
 
@@ -103,7 +104,7 @@ PARA_RE = re.compile(r'<p[^>]*>(.*?)</p>', re.DOTALL)
 def _paragraph_texts(html: str) -> list[str]:
     """Sentence text per <p> in `html` (falls back to one blob if no <p>)."""
     paras = [SENTENCE_RE.findall(p) for p in PARA_RE.findall(html)] or [SENTENCE_RE.findall(html)]
-    return [' '.join(s).replace('$', r'\$') for s in paras if s]
+    return [escape_markdown(html_lib.unescape(' '.join(s))) for s in paras if s]
 
 
 def extract_stockanalysis(content: str) -> tuple[str, bool] | None:

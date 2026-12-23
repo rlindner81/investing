@@ -38,10 +38,12 @@ Usage:
 """
 
 import argparse
+import gzip
+import html as html_lib
+import json
+import os
 import re
 import sys
-import gzip
-import json
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -49,12 +51,12 @@ import yaml
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from investing.lib import REPO_ROOT, load_sources, get_logger, setup_logging
+from investing.lib import REPO_ROOT, escape_markdown, get_logger, load_sources, setup_logging
 
 log = get_logger(__name__)
 
 HEADERS = {
-    "User-Agent": "investment-research-bot research@example.com",
+    "User-Agent": os.environ.get("SEC_USER_AGENT", "investment-research-bot research@example.com"),
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Encoding": "gzip, deflate",
 }
@@ -76,7 +78,7 @@ def fetch(url: str) -> bytes | None:
             enc = resp.info().get("Content-Encoding", "")
         return gzip.decompress(raw) if enc == "gzip" else raw
     except Exception as e:
-        print(f"  HTTP error: {e}")
+        log.warning("HTTP error fetching %s: %s", url, e)
         return None
 
 
@@ -87,7 +89,7 @@ def fetch_json(url: str) -> dict | None:
     try:
         return json.loads(raw)
     except json.JSONDecodeError as e:
-        print(f"  JSON parse error: {e}")
+        log.warning("JSON parse error for %s: %s", url, e)
         return None
 
 
@@ -197,7 +199,7 @@ def get_statement_files(cik: str, accession: str) -> list[tuple[str, str, str]]:
     try:
         root = ET.fromstring(xml_text)
     except ET.ParseError as e:
-        print(f"  XML parse error: {e}")
+        log.warning("XML parse error in FilingSummary.xml (%s): %s", url, e)
         return []
 
     results = []
@@ -224,13 +226,32 @@ def get_statement_files(cik: str, accession: str) -> list[tuple[str, str, str]]:
 def _cell_text(cell_html: str) -> str:
     cell_html = re.sub(r"<span[^>]*></span>", "", cell_html)
     text = re.sub(r"<[^>]+>", "", cell_html)
-    text = (text
-            .replace("&#160;", "").replace("&nbsp;", "")
-            .replace("&#8212;", "—").replace("&#8211;", "–")
-            .replace("&#8203;", "").replace("&#8217;", "'")
-            .replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
-            .replace("&middot;", "·"))
-    return " ".join(text.split())
+    text = html_lib.unescape(text).replace("\u00a0", " ").replace("\u200b", "")
+    return escape_markdown(" ".join(text.split()))
+
+
+_TABLE_TAG_RE = re.compile(r"<(/?)table\b[^>]*>", re.IGNORECASE)
+
+
+def _iter_top_level_tables(html: str) -> list[tuple[int, int]]:
+    """Return (start, end) spans of top-level <table>...</table> blocks.
+
+    Tracks nesting depth so nested tables do not prematurely close an outer table.
+    """
+    spans: list[tuple[int, int]] = []
+    depth = 0
+    start = -1
+    for m in _TABLE_TAG_RE.finditer(html):
+        is_close = bool(m.group(1))
+        if not is_close:
+            if depth == 0:
+                start = m.start()
+            depth += 1
+        elif depth > 0:
+            depth -= 1
+            if depth == 0:
+                spans.append((start, m.end()))
+    return spans
 
 
 def r_file_to_markdown(html: str) -> str:
@@ -309,18 +330,18 @@ def table_html_to_markdown(table_html: str) -> str:
 def press_release_to_statements(html: str) -> dict[str, str]:
     html = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", html, flags=re.DOTALL | re.IGNORECASE)
 
-    table_spans = list(re.finditer(r"<table[^>]*>.*?</table>", html, re.DOTALL | re.IGNORECASE))
+    table_spans = _iter_top_level_tables(html)
 
     results: dict[str, str] = {}
     prev_end = 0
     last_type: str | None = None
 
-    for tm in table_spans:
-        between = html[prev_end:tm.start()]
+    for t_start, t_end in table_spans:
+        between = html[prev_end:t_start]
         between_text = re.sub(r"<[^>]+>", " ", between)
         between_text = re.sub(r"\s+", " ", between_text).lower()[-500:]
 
-        prev_end = tm.end()
+        prev_end = t_end
 
         matched = None
         for stmt_type, keywords in PRESS_KEYWORDS.items():
@@ -332,7 +353,7 @@ def press_release_to_statements(html: str) -> dict[str, str]:
             last_type = None
             continue
 
-        md = table_html_to_markdown(tm.group(0))
+        md = table_html_to_markdown(html[t_start:t_end])
         if not md:
             continue
 
@@ -351,13 +372,7 @@ def press_release_to_statements(html: str) -> dict[str, str]:
 # ---------------------------------------------------------------------------
 
 def _html_entities(text: str) -> str:
-    return (text
-            .replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
-            .replace("&nbsp;", " ").replace("&#160;", " ")
-            .replace("&#8212;", "—").replace("&#8211;", "–")
-            .replace("&#8217;", "'").replace("&#8216;", "'")
-            .replace("&#8220;", '"').replace("&#8221;", '"')
-            .replace("&#8203;", "").replace("&#38;", "&"))
+    return html_lib.unescape(text).replace("\u00a0", " ").replace("\u200b", "")
 
 
 def exhibit_to_markdown(html: str) -> str:
@@ -374,15 +389,15 @@ def exhibit_to_markdown(html: str) -> str:
     # Walk the document by splitting on block-level tags.
     # We process tables specially; everything else is text.
     cursor = 0
-    for table_m in re.finditer(r"<table[^>]*>.*?</table>", html, re.DOTALL | re.IGNORECASE):
+    for t_start, t_end in _iter_top_level_tables(html):
         # Process text between last position and this table
-        segment = html[cursor:table_m.start()]
+        segment = html[cursor:t_start]
         blocks.extend(_segment_to_blocks(segment))
         # Convert table
-        md_table = table_html_to_markdown(table_m.group(0))
+        md_table = table_html_to_markdown(html[t_start:t_end])
         if md_table:
             blocks.append(md_table)
-        cursor = table_m.end()
+        cursor = t_end
 
     # Remaining text after last table
     blocks.extend(_segment_to_blocks(html[cursor:]))
@@ -415,7 +430,7 @@ def _segment_to_blocks(html: str) -> list[str]:
     for line in text.split("\n"):
         line = " ".join(line.split())  # normalise whitespace
         if line:
-            blocks.append(line)
+            blocks.append(escape_markdown(line))
 
     return blocks
 
@@ -443,8 +458,15 @@ def _rows_to_markdown(rows: list[list[str]]) -> str:
 
 def save_sources(ticker: str, sources: dict):
     path = REPO_ROOT / ticker / "SOURCES.yml"
-    with path.open("w") as f:
-        yaml.dump(sources, f, default_flow_style=False, sort_keys=False, allow_unicode=True)
+    header_comments: list[str] = []
+    if path.exists():
+        for line in path.read_text().splitlines(keepends=True):
+            if line.lstrip().startswith("#") or not line.strip():
+                header_comments.append(line)
+            else:
+                break
+    dumped = yaml.dump(sources, default_flow_style=False, sort_keys=False, allow_unicode=True)
+    path.write_text("".join(header_comments) + dumped)
 
 
 def get_or_resolve_cik(ticker: str, sources: dict) -> str | None:

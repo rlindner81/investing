@@ -13,13 +13,15 @@ Cache files: prices/volume_profile/<TICKER>.json
 """
 
 import json
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from investing.lib import REPO_ROOT
+from investing.lib import REPO_ROOT, get_logger
+
+log = get_logger(__name__)
 
 PRICES_HOURLY = REPO_ROOT / "prices" / "hourly"
 CACHE_DIR = REPO_ROOT / "prices" / "volume_profile"
@@ -33,10 +35,13 @@ WEEKS_WINDOWS = (5, 10, 20)
 MONTHS_WINDOWS = (20, 50, 200)
 
 
-def _poc_midpoint(df: pd.DataFrame, window_days: int, anchor_date: date) -> float | None:
-    """Midpoint of the highest-volume bucket over the trailing ``window_days``."""
-    window_start = pd.Timestamp(anchor_date - timedelta(days=window_days), tz="UTC")
-    win = df[df.index >= window_start]
+def _poc_midpoint(df: pd.DataFrame, window_days: int) -> float | None:
+    """Midpoint of the highest-volume bucket over the trailing ``window_days`` trading days."""
+    if df.empty:
+        return None
+    trading_days = np.unique(df.index.date)
+    cutoff = trading_days[-window_days] if len(trading_days) >= window_days else trading_days[0]
+    win = df[df.index.date >= cutoff]
 
     if win.empty:
         return None
@@ -61,13 +66,24 @@ def _poc_midpoint(df: pd.DataFrame, window_days: int, anchor_date: date) -> floa
     return float((edges[poc_idx] + edges[poc_idx + 1]) / 2)
 
 
+def _read_cache(cache_path: Path) -> dict:
+    if not cache_path.exists():
+        return {}
+    try:
+        data = json.loads(cache_path.read_text())
+        return data if isinstance(data, dict) else {}
+    except (json.JSONDecodeError, OSError) as e:
+        log.warning("ignoring corrupt volume profile cache %s (%s)", cache_path.name, e)
+        return {}
+
+
 def compute_poc(ticker: str, mode: str = "months") -> list[tuple[int, float | None]] | None:
     """Return POC midpoints for the three lookback windows of ``mode``.
 
-    ``mode`` is ``"weeks"`` (5/10/20-week windows) or ``"months"``
-    (20/50/200-month windows). Each entry is ``(window_label, poc_midpoint)``
-    where the label is the period count (weeks or months). Loads hourly candles
-    and, per window, builds a 100-bucket volume profile over that window's price
+    ``mode`` is ``"weeks"`` (5/10/20 trading-day windows) or ``"months"``
+    (20/50/200 trading-day windows), mirroring the SMA/rvol lookback periods.
+    Each entry is ``(window_days, poc_midpoint)``. Loads hourly candles and,
+    per window, builds a 100-bucket volume profile over that window's price
     range. Results are cached for the current day.
     """
     windows = WEEKS_WINDOWS if mode == "weeks" else MONTHS_WINDOWS
@@ -77,12 +93,14 @@ def compute_poc(ticker: str, mode: str = "months") -> list[tuple[int, float | No
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_path = CACHE_DIR / f"{ticker}.json"
 
-    if cache_path.exists():
-        cached = json.loads(cache_path.read_text())
-        entry = cached.get(cache_key)
-        # Legacy month-keyed entries carry no anchor_day and so always miss.
-        if entry is not None and entry.get("anchor_day") == anchor_day:
+    cached = _read_cache(cache_path)
+    entry = cached.get(cache_key)
+    # Legacy month-keyed entries carry no anchor_day and so always miss.
+    if isinstance(entry, dict) and entry.get("anchor_day") == anchor_day:
+        try:
             return [(w["label"], w["poc"]) for w in entry["windows"]]
+        except (KeyError, TypeError):
+            pass
 
     hourly_path = PRICES_HOURLY / f"{ticker}.csv"
     if not hourly_path.exists():
@@ -92,12 +110,10 @@ def compute_poc(ticker: str, mode: str = "months") -> list[tuple[int, float | No
     df = df[~df.index.duplicated(keep="last")]
     df = df[df["Volume"] > 0]
 
-    anchor_date = date.today()
-
     results: list[tuple[int, float | None]] = []
     window_payload = []
     for window_days in windows:
-        poc = _poc_midpoint(df, window_days, anchor_date)
+        poc = _poc_midpoint(df, window_days)
         results.append((window_days, poc))
         window_payload.append(
             {
@@ -107,15 +123,15 @@ def compute_poc(ticker: str, mode: str = "months") -> list[tuple[int, float | No
             }
         )
 
-    cached = {}
-    if cache_path.exists():
-        cached = json.loads(cache_path.read_text())
+    cached = _read_cache(cache_path)
     cached[cache_key] = {
         "anchor_day": anchor_day,
         "bucket_count": BUCKET_COUNT,
         "candle_interval": CANDLE_INTERVAL,
         "windows": window_payload,
     }
-    cache_path.write_text(json.dumps(cached, indent=2))
+    tmp_path = cache_path.with_suffix(".json.tmp")
+    tmp_path.write_text(json.dumps(cached, indent=2))
+    tmp_path.replace(cache_path)
 
     return results

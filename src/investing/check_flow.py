@@ -365,10 +365,15 @@ def report_hourly(ticker: str, grid: HourGrid, n_days: int) -> None:
         table.add_column(h, justify="right")
 
     # At most one cell is provisional: the last printed hour of the newest row,
-    # and only while the market is open (that bar is still forming). Every other
-    # bar has closed and is final. `p_col` is that hour's column, or -1 for none.
+    # and only while the market is open AND that row is actually today (not a
+    # holiday or stale file). `p_col` is that hour's column, or -1 for none.
+    today_et = datetime.now(ET).date()
     p_row = n - 1
-    p_col = _last_present(volume[p_row]) if market_open_now() else -1
+    p_col = (
+        _last_present(volume[p_row])
+        if (market_open_now() and days[p_row] == today_et)
+        else -1
+    )
     order = list(range(n - 1, -1, -1))[:n_days]     # newest first
     for i in order:
         vol_cells = [_fmt_vol_rel(v, r, i == p_row and j == p_col)
@@ -415,10 +420,15 @@ def report_daily(ticker: str, grid: WeekGrid, n_weeks: int) -> None:
         table.add_column(wd, justify="right")
 
     # At most one cell is provisional: today's weekday in the newest week, and
-    # only while the market is open (today's daily bar is still forming). Every
-    # earlier day has closed and is final. `p_col` is that weekday, or -1 for none.
+    # only while the market is open AND that week is the current week (not a
+    # stale file). `p_col` is that weekday, or -1 for none.
+    today_et = datetime.now(ET).date()
     p_row = n - 1
-    p_col = datetime.now(ET).weekday() if market_open_now() else -1
+    p_col = (
+        today_et.weekday()
+        if (market_open_now() and weeks[p_row] == _week_monday(today_et))
+        else -1
+    )
     order = list(range(n - 1, -1, -1))[:n_weeks]     # newest first
     for i in order:
         vol_cells = [_fmt_vol_rel(v, r, i == p_row and j == p_col)
@@ -449,7 +459,12 @@ def parse_args(argv=None) -> argparse.Namespace:
                    help="daily-table rows (weeks), newest first (default 4)")
     p.add_argument("-v", "--verbose", action="store_true",
                    help="Verbose logging (show debug detail and tracebacks)")
-    return p.parse_args(argv)
+    args = p.parse_args(argv)
+    if args.days < 1:
+        p.error("--days must be >= 1")
+    if args.weeks < 1:
+        p.error("--weeks must be >= 1")
+    return args
 
 
 def main(argv=None) -> None:

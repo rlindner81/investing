@@ -77,7 +77,6 @@ import hashlib
 import heapq
 import io
 import json
-import pickle
 import time
 import zipfile
 from datetime import date
@@ -235,6 +234,7 @@ def mass_shared_norm(
     close: np.ndarray,
     weights: np.ndarray | None = None,
     min_cv: float = 0.0,
+    close_stats: tuple[np.ndarray, np.ndarray] | None = None,
 ) -> np.ndarray:
     """Distance profile for ONE candle price channel (open/high/low/close),
     normalized by the *close* channel's scale rather than the channel's own.
@@ -276,7 +276,7 @@ def mass_shared_norm(
     # a = z-normalized query channel under the query CLOSE stats (constant).
     a = (q_chan - Km) / Ks
     # Candidate normalization comes from the CLOSE window, shared by all channels.
-    c_mean, c_std = _sliding_mean_std(close, m)
+    c_mean, c_std = close_stats if close_stats is not None else _sliding_mean_std(close, m)
 
     w = np.ones(m) if weights is None else weights
     A = float(np.sum(w * a * a))
@@ -323,12 +323,21 @@ def load_query(ticker: str, query_len: int) -> Series:
     dates, open_, high, low, close, volume = [], [], [], [], [], []
     with path.open() as f:
         for row in csv.DictReader(f):
-            dates.append(row["Date"][:10])
-            open_.append(float(row["Open"]))
-            high.append(float(row["High"]))
-            low.append(float(row["Low"]))
-            close.append(float(row["Close"]))
-            volume.append(float(row["Volume"]))
+            try:
+                o = float(row["Open"])
+                h = float(row["High"])
+                l_ = float(row["Low"])
+                c = float(row["Close"])
+                v = float(row["Volume"])
+                d = row["Date"][:10]
+            except (ValueError, KeyError, TypeError):
+                continue
+            dates.append(d)
+            open_.append(o)
+            high.append(h)
+            low.append(l_)
+            close.append(c)
+            volume.append(v)
     if len(close) < query_len:
         raise SystemExit(f"{ticker} has only {len(close)} rows; need at least {query_len}.")
     s = slice(-query_len, None)
@@ -392,12 +401,22 @@ def _parse_stooq_member(text: str):
         if len(parts) < 9:
             continue
         d = parts[2]
+        if len(d) < 8:
+            continue
+        try:
+            o = float(parts[4])
+            h = float(parts[5])
+            l_ = float(parts[6])
+            c = float(parts[7])
+            v = float(parts[8])
+        except ValueError:
+            continue
         dates.append(f"{d[:4]}-{d[4:6]}-{d[6:8]}")
-        open_.append(float(parts[4]))
-        high.append(float(parts[5]))
-        low.append(float(parts[6]))
-        close.append(float(parts[7]))
-        volume.append(float(parts[8]))
+        open_.append(o)
+        high.append(h)
+        low.append(l_)
+        close.append(c)
+        volume.append(v)
     if not close:
         return None
     return (np.array(dates),
@@ -508,7 +527,13 @@ def recency_weights(m: int, bucket: int, floor: float) -> np.ndarray | None:
     return 1.0 - (1.0 - floor) * (block.astype(float) / n_blocks)
 
 
-def _scale_reject(series: np.ndarray, q_mean: float, m: int, max_ratio: float) -> np.ndarray:
+def _scale_reject(
+    series: np.ndarray,
+    q_mean: float,
+    m: int,
+    max_ratio: float,
+    precomputed_mean: np.ndarray | None = None,
+) -> np.ndarray:
     """Boolean mask (length len(series)-m+1) of windows whose mean is too far from
     the query channel's mean to be a comparable instrument.
 
@@ -524,7 +549,7 @@ def _scale_reject(series: np.ndarray, q_mean: float, m: int, max_ratio: float) -
     compare against)."""
     if not max_ratio or max_ratio <= 0 or q_mean == 0:
         return np.zeros(len(series) - m + 1, dtype=bool)
-    mean, _ = _sliding_mean_std(series, m)
+    mean = precomputed_mean if precomputed_mean is not None else _sliding_mean_std(series, m)[0]
     with np.errstate(divide="ignore", invalid="ignore"):
         ratio = np.abs(mean) / abs(q_mean)
     # Reject outside [1/max_ratio, max_ratio]; NaN (0/0) also rejected.
@@ -569,19 +594,26 @@ def combined_profile(
     m = len(query.close)
     if len(cand.close) < m:
         return None
+    # Precompute close rolling stats once and share across all 4 candle channels
+    # (and the close scale gate below).
+    close_stats = _sliding_mean_std(cand.close, m)
     # Four price channels, each normalized by the CLOSE window's scale (shared).
-    d_open = mass_shared_norm(query.open, cand.open, query.close, cand.close, weights)
-    d_high = mass_shared_norm(query.high, cand.high, query.close, cand.close, weights)
-    d_low = mass_shared_norm(query.low, cand.low, query.close, cand.close, weights)
+    d_open = mass_shared_norm(query.open, cand.open, query.close, cand.close, weights,
+                              close_stats=close_stats)
+    d_high = mass_shared_norm(query.high, cand.high, query.close, cand.close, weights,
+                              close_stats=close_stats)
+    d_low = mass_shared_norm(query.low, cand.low, query.close, cand.close, weights,
+                             close_stats=close_stats)
     d_close = mass_shared_norm(query.close, cand.close, query.close, cand.close,
-                               weights, min_cv=min_cv)
+                               weights, min_cv=min_cv, close_stats=close_stats)
     if d_close.size == 0:
         return None
     d_price = (d_open + d_high + d_low + d_close) / 4.0
     d_vol = mass(query.volume, cand.volume, weights)
     combined = price_weight * d_price + (1.0 - price_weight) * d_vol
     if max_scale_ratio:
-        reject = (_scale_reject(cand.close, query.close.mean(), m, max_scale_ratio)
+        reject = (_scale_reject(cand.close, query.close.mean(), m, max_scale_ratio,
+                                precomputed_mean=close_stats[0])
                   | _scale_reject(cand.volume, query.volume.mean(), m, max_scale_ratio))
         combined[reject] = np.inf
     return combined
@@ -721,45 +753,96 @@ def _cache_key(query: Series, args) -> str:
     return hashlib.sha1(blob).hexdigest()[:16]
 
 
+_MATCH_ARRAY_FIELDS = (
+    "win_open", "win_high", "win_low", "win_close", "win_volume",
+    "fut_open", "fut_high", "fut_low", "fut_close", "fut_volume",
+    "win_dates", "fut_dates",
+)
+
+
 def _prune_stale_cache() -> None:
     """Delete cache files older than the TTL so `recent/` doesn't accumulate."""
     if not CACHE_DIR.exists():
         return
     now = time.time()
-    for f in CACHE_DIR.glob("*.pkl"):
-        if now - f.stat().st_mtime > CACHE_TTL_SECS:
-            f.unlink(missing_ok=True)
+    for pattern in ("*.json", "*.npz", "*.pkl"):
+        for f in CACHE_DIR.glob(pattern):
+            if now - f.stat().st_mtime > CACHE_TTL_SECS:
+                f.unlink(missing_ok=True)
 
 
 def load_cached(query: Series, args) -> tuple[list[Match], dict] | None:
     """Return a cached (results, stats) if a fresh entry exists, else None."""
     _prune_stale_cache()
-    path = CACHE_DIR / f"{_cache_key(query, args)}.pkl"
-    if not path.exists():
+    key = _cache_key(query, args)
+    meta_path = CACHE_DIR / f"{key}.json"
+    npz_path = CACHE_DIR / f"{key}.npz"
+    if not meta_path.exists() or not npz_path.exists():
         return None
-    if time.time() - path.stat().st_mtime > CACHE_TTL_SECS:
+    if time.time() - meta_path.stat().st_mtime > CACHE_TTL_SECS:
         return None
     try:
-        with path.open("rb") as f:
-            results, stats = pickle.load(f)
-    except (pickle.UnpicklingError, EOFError, AttributeError, ImportError, ValueError, OSError) as e:
+        meta = json.loads(meta_path.read_text())
+        results: list[Match] = []
+        with np.load(npz_path, allow_pickle=False) as arrs:
+            for i, m in enumerate(meta["matches"]):
+                kwargs = {
+                    fld: arrs[f"m{i}_{fld}"] if f"m{i}_{fld}" in arrs else None
+                    for fld in _MATCH_ARRAY_FIELDS
+                }
+                results.append(Match(
+                    sort_key=float(m["sort_key"]),
+                    score=float(m["score"]),
+                    ticker=str(m["ticker"]),
+                    start_idx=int(m["start_idx"]),
+                    end_date=str(m["end_date"]),
+                    **kwargs,
+                ))
+        stats = {**meta["stats"], "cached": True}
+    except (json.JSONDecodeError, KeyError, ValueError, TypeError, OSError, zipfile.BadZipFile) as e:
         # Corrupt or written by an incompatible version — recompute silently.
-        log.debug("cache miss on %s (%s: %s) — recomputing", path.name, type(e).__name__, e)
+        log.debug("cache miss on %s (%s: %s) — recomputing", key, type(e).__name__, e)
         return None
     except Exception:
-        log.error("unexpected error reading cache %s — recomputing", path.name, exc_info=True)
+        log.error("unexpected error reading cache %s — recomputing", key, exc_info=True)
         return None
-    stats = {**stats, "cached": True}
     return results, stats
 
 
 def save_cached(query: Series, args, results: list[Match], stats: dict) -> None:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    path = CACHE_DIR / f"{_cache_key(query, args)}.pkl"
-    tmp = path.with_suffix(".pkl.tmp")
-    with tmp.open("wb") as f:
-        pickle.dump((results, stats), f)
-    tmp.replace(path)  # atomic
+    key = _cache_key(query, args)
+    meta_path = CACHE_DIR / f"{key}.json"
+    npz_path = CACHE_DIR / f"{key}.npz"
+
+    meta = {
+        "stats": stats,
+        "matches": [
+            {
+                "sort_key": float(m.sort_key),
+                "score": float(m.score),
+                "ticker": m.ticker,
+                "start_idx": int(m.start_idx),
+                "end_date": m.end_date,
+            }
+            for m in results
+        ],
+    }
+    arrays: dict[str, np.ndarray] = {}
+    for i, m in enumerate(results):
+        for fld in _MATCH_ARRAY_FIELDS:
+            val = getattr(m, fld)
+            if val is not None:
+                arrays[f"m{i}_{fld}"] = np.asarray(val)
+
+    tmp_npz = CACHE_DIR / f"{key}.npz.tmp"
+    with tmp_npz.open("wb") as f:
+        np.savez_compressed(f, **arrays)
+    tmp_npz.replace(npz_path)
+
+    tmp_meta = CACHE_DIR / f"{key}.json.tmp"
+    tmp_meta.write_text(json.dumps(meta))
+    tmp_meta.replace(meta_path)
 
 
 # ---------------------------------------------------------------------------

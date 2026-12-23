@@ -261,8 +261,15 @@ def main() -> None:
     seen = load_seen_ids(path)
     fetched = search_tweets(ticker, args.query, args.days, args.limit)
 
-    new = [r for r in fetched if r["tweet_id"] not in seen]
+    new = []
+    for r in fetched:
+        tid = r["tweet_id"]
+        if tid not in seen:
+            seen.add(tid)
+            new.append(r)
     if not new:
+        if path.exists():
+            path.touch()
         print(f"No new data for ${ticker} ({len(fetched)} tweet(s) fetched, all already in ledger).")
         return
 

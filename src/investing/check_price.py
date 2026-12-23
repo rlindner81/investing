@@ -471,6 +471,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Analyse prices vs benchmarks.")
     parser.add_argument("tickers", nargs="+", help="Stocks to analyse")
     parser.add_argument("--as-of", metavar="DATE", help="Simulate analysis as of this date (YYYY-MM-DD)")
+    parser.add_argument("--no-fetch", action="store_true", help="Do not auto-fetch missing or stale daily prices")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--weeks", action="store_true", help="Weekly view only")
     group.add_argument("--months", action="store_true", help="Monthly view only")
@@ -491,13 +492,14 @@ def main() -> None:
     config = load_tickers_config()
     known = {stock["symbol"]: stock for stock in config.get("stocks", [])}
 
+    auto_fetch = (as_of is None) and not args.no_fetch
     for symbol in requested:
         stock = known.get(symbol)
         for mode in modes:
             if stock:
-                analyze_stock(symbol, stock.get("benchmarks", []), as_of=as_of, tags=stock.get("tags", []), mode=mode, auto_fetch=True)
+                analyze_stock(symbol, stock.get("benchmarks", []), as_of=as_of, tags=stock.get("tags", []), mode=mode, auto_fetch=auto_fetch)
             else:
-                analyze_stock(symbol, [], as_of=as_of, mode=mode, auto_fetch=True)
+                analyze_stock(symbol, [], as_of=as_of, mode=mode, auto_fetch=auto_fetch)
 
 
 if __name__ == "__main__":
