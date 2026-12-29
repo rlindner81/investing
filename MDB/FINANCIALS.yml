@@ -1,0 +1,286 @@
+# MDB (MongoDB, Inc.) — figures for multiple calculations.
+# FISCAL YEAR ENDS JANUARY 31 (non-calendar): FY2027 = Feb 2026–Jan 2027, so
+#   q1-2027 ended 2026-04-30 … q3-2027 ended 2026-10-31.
+# All monetary values in USD thousands. Source: SEC reports & 8-K releases under MDB/quarters/.
+#
+# Notes specific to MDB:
+#   - `cash` = cash & cash equivalents + short-term investments. MongoDB parks the
+#     majority of its ~$2.4B liquidity in short-term marketable investments, so
+#     cash-only would materially understate net cash.
+#   - `total_debt` = convertible senior notes, net (retired via conversion in Q4 FY2025,
+#     which also explains the Q4 FY2025 share count step-up from 74.4M to 80.5M).
+#   - MongoDB defines FCF as OCF − Purchases of property, equipment and other assets
+#     (`ytd_capex_ppe`) − Principal payments of finance leases (`ytd_capex_finance_leases`).
+#     `company` FCF in check-valuation deducts `ytd_capex_ppe`; `strict ex SBC` deducts
+#     both capex lines plus SBC.
+#   - MongoDB guides both next-quarter and full-year revenue in every earnings release.
+#   - Q4 revenue has no standalone column in the 10-K: computed as FY total − 9-month YTD
+#     and verified against the Q4 8-K press release.
+
+unit: thousands
+
+quarters:
+  # --- FY2024 (ends Jan 2024): reach-back year, out of display window. Kept as
+  #     the TTM base for the first displayed year (FY2025) and YTD diff base. ---
+  - id: q1-2024
+    end_date: 2023-04-30
+    shares_short: 3741.573
+    short_settlement_date: 2023-04-28
+    revenue: 368280
+    ytd_operating_cf: 53730
+    ytd_capex_ppe: 623
+    ytd_capex_finance_leases: 1342
+    ytd_sbc: 103955
+
+  - id: q2-2024
+    end_date: 2023-07-31
+    shares_short: 3942.702
+    short_settlement_date: 2023-07-31
+    revenue: 423791
+    ytd_operating_cf: 28428
+    ytd_capex_ppe: 1258
+    ytd_capex_finance_leases: 2703
+    ytd_sbc: 217267
+
+  - id: q3-2024
+    end_date: 2023-10-31
+    shares_short: 3671.578
+    short_settlement_date: 2023-10-31
+    revenue: 432938
+    ytd_operating_cf: 66850
+    ytd_capex_ppe: 3336
+    ytd_capex_finance_leases: 4083
+    ytd_sbc: 333096
+
+  - id: q4-2024
+    end_date: 2024-01-31
+    shares_short: 3459.335
+    short_settlement_date: 2024-01-31
+    revenue: 458002              # FY2024 1,683,011 − 9mo 1,225,009
+    ytd_operating_cf: 121477     # full-year FY2024
+    ytd_capex_ppe: 6074
+    ytd_capex_finance_leases: 5483
+    ytd_sbc: 456907
+
+  # --- FY2025 (ends Jan 2025), complete + displayed ---
+  - id: q1-2025
+    end_date: 2024-04-30
+    report_date: 2024-05-30
+    announce_date: 2024-05-30
+    announce_session: after-close    # 8-K accepted 16:14 ET
+    revenue: 450561
+    shares_outstanding: 73351        # 73,350,595
+    shares_short: 4612.779
+    short_settlement_date: 2024-04-30
+    ytd_operating_cf: 63613
+    ytd_capex_ppe: 539
+    ytd_capex_finance_leases: 2093
+    ytd_sbc: 120763
+    cash: 2073996                    # 815,704 cash + 1,258,292 short-term investments
+    total_debt: 1144125              # convertible senior notes, net
+    guidance_nq_revenue_low: 460000      # Q2 FY2025
+    guidance_nq_revenue_high: 464000
+    guidance_fy_revenue_low: 1880000     # FY2025 (cut from $1.90B–$1.93B)
+    guidance_fy_revenue_high: 1900000
+
+  - id: q2-2025
+    end_date: 2024-07-31
+    report_date: 2024-08-29
+    announce_date: 2024-08-29
+    announce_session: after-close    # 8-K accepted 16:10 ET
+    revenue: 478109
+    shares_outstanding: 73864        # 73,863,712
+    shares_short: 4657.637
+    short_settlement_date: 2024-07-31
+    ytd_operating_cf: 62215
+    ytd_capex_ppe: 1590
+    ytd_capex_finance_leases: 3639
+    ytd_sbc: 243186
+    cash: 2264834                    # 1,290,901 cash + 973,933 short-term investments
+    total_debt: 1144977
+    guidance_nq_revenue_low: 493000      # Q3 FY2025
+    guidance_nq_revenue_high: 497000
+    guidance_fy_revenue_low: 1920000     # FY2025 (raised)
+    guidance_fy_revenue_high: 1930000
+
+  - id: q3-2025
+    end_date: 2024-10-31
+    report_date: 2024-12-09
+    announce_date: 2024-12-09
+    announce_session: after-close    # 8-K accepted 16:10 ET
+    revenue: 529375
+    shares_outstanding: 74394        # 74,393,775
+    shares_short: 4292.31
+    short_settlement_date: 2024-10-31
+    ytd_operating_cf: 99653
+    ytd_capex_ppe: 3571
+    ytd_capex_finance_leases: 4534
+    ytd_sbc: 368898
+    cash: 2302092                    # 673,054 cash + 1,629,038 short-term investments
+    total_debt: 1124720
+    guidance_nq_revenue_low: 515000      # Q4 FY2025
+    guidance_nq_revenue_high: 519000
+    guidance_fy_revenue_low: 1973000     # FY2025 (raised)
+    guidance_fy_revenue_high: 1977000
+
+  - id: q4-2025
+    end_date: 2025-01-31
+    report_date: 2025-03-05
+    announce_date: 2025-03-05
+    announce_session: after-close    # 8-K accepted 16:07 ET
+    revenue: 548398                  # FY2025 2,006,443 − 9mo 1,458,045
+    shares_outstanding: 80468        # 80,467,811 (post convertible-note conversion)
+    shares_short: 1953.545
+    short_settlement_date: 2025-01-31
+    ytd_operating_cf: 150191         # full-year FY2025
+    ytd_capex_ppe: 29550
+    ytd_capex_finance_leases: 6179
+    ytd_sbc: 493940
+    cash: 2336577                    # 490,133 cash + 1,846,444 short-term investments
+    total_debt: 0                    # convertible senior notes retired via conversion
+    guidance_nq_revenue_low: 524000      # Q1 FY2026
+    guidance_nq_revenue_high: 529000
+    guidance_fy_revenue_low: 2240000     # FY2026 initial
+    guidance_fy_revenue_high: 2280000
+
+  # --- FY2026 (ends Jan 2026), complete + displayed ---
+  - id: q1-2026
+    end_date: 2025-04-30
+    report_date: 2025-06-04
+    announce_date: 2025-06-04
+    announce_session: after-close    # 8-K accepted 16:03 ET
+    revenue: 549014
+    shares_outstanding: 81716        # 81,715,778
+    shares_short: 2817.767
+    short_settlement_date: 2025-04-30
+    ytd_operating_cf: 109929
+    ytd_capex_ppe: 1611
+    ytd_capex_finance_leases: 2394
+    ytd_sbc: 132431
+    cash: 2453938                    # 657,809 cash + 1,796,129 short-term investments
+    total_debt: 0
+    guidance_nq_revenue_low: 548000      # Q2 FY2026
+    guidance_nq_revenue_high: 553000
+    guidance_fy_revenue_low: 2250000     # FY2026 (raised)
+    guidance_fy_revenue_high: 2290000
+
+  - id: q2-2026
+    end_date: 2025-07-31
+    report_date: 2025-08-26
+    announce_date: 2025-08-26
+    announce_session: after-close    # 8-K accepted 16:08 ET
+    revenue: 591402
+    shares_outstanding: 81546        # 81,546,068
+    shares_short: 4471.918
+    short_settlement_date: 2025-07-31
+    ytd_operating_cf: 182034
+    ytd_capex_ppe: 2148
+    ytd_capex_finance_leases: 4085
+    ytd_sbc: 272831
+    cash: 2345386                    # 647,139 cash + 1,698,247 short-term investments
+    total_debt: 0
+    guidance_nq_revenue_low: 587000      # Q3 FY2026
+    guidance_nq_revenue_high: 592000
+    guidance_fy_revenue_low: 2340000     # FY2026 (raised)
+    guidance_fy_revenue_high: 2360000
+
+  - id: q3-2026
+    end_date: 2025-10-31
+    report_date: 2025-12-01
+    announce_date: 2025-12-01
+    announce_session: after-close    # 8-K accepted 16:06 ET
+    revenue: 628309
+    shares_outstanding: 81357        # 81,357,418
+    shares_short: 3820.835
+    short_settlement_date: 2025-10-31
+    ytd_operating_cf: 325544
+    ytd_capex_ppe: 3826
+    ytd_capex_finance_leases: 5800
+    ytd_sbc: 406461
+    cash: 2305761                    # 834,092 cash + 1,471,669 short-term investments
+    total_debt: 0
+    guidance_nq_revenue_low: 665000      # Q4 FY2026
+    guidance_nq_revenue_high: 670000
+    guidance_fy_revenue_low: 2434000     # FY2026 (raised)
+    guidance_fy_revenue_high: 2439000
+
+  - id: q4-2026
+    end_date: 2026-01-31
+    report_date: 2026-03-02
+    announce_date: 2026-03-02
+    announce_session: after-close    # 8-K accepted 16:07 ET
+    revenue: 695072                  # FY2026 2,463,797 − 9mo 1,768,725
+    shares_outstanding: 80493        # 80,492,774
+    shares_short: 3505.187
+    short_settlement_date: 2026-01-30
+    ytd_operating_cf: 505148         # full-year FY2026
+    ytd_capex_ppe: 4960
+    ytd_capex_finance_leases: 7539
+    ytd_sbc: 550454
+    cash: 2387241                    # 1,083,540 cash + 1,303,701 short-term investments
+    total_debt: 0
+    guidance_nq_revenue_low: 659000      # Q1 FY2027
+    guidance_nq_revenue_high: 664000
+    guidance_fy_revenue_low: 2860000     # FY2027 initial
+    guidance_fy_revenue_high: 2900000
+
+  # --- FY2027 (ends Jan 2027), in progress ---
+  - id: q1-2027
+    end_date: 2026-04-30
+    report_date: 2026-05-28
+    announce_date: 2026-05-28
+    announce_session: after-close    # 8-K accepted 16:06 ET
+    revenue: 687616
+    shares_outstanding: 80504        # 80,503,576
+    shares_short: 3416.774
+    short_settlement_date: 2026-04-30
+    ytd_operating_cf: 201631
+    ytd_capex_ppe: 2319
+    ytd_capex_finance_leases: 1764
+    ytd_sbc: 137830
+    cash: 2427153                    # 1,036,354 cash + 1,390,799 short-term investments
+    total_debt: 0
+    guidance_nq_revenue_low: 729000      # Q2 FY2027
+    guidance_nq_revenue_high: 734000
+    guidance_fy_revenue_low: 2920000     # FY2027 (raised)
+    guidance_fy_revenue_high: 2960000
+
+  - id: q2-2027
+    end_date: 2026-07-31
+    report_date: 2026-09-01
+    announce_date: 2026-09-01
+    announce_session: after-close    # 8-K accepted 16:07 ET
+    revenue: 771773
+    shares_outstanding: 80634        # 80,634,492
+    shares_short: 2598.807
+    short_settlement_date: 2026-07-31
+    ytd_operating_cf: 343509
+    ytd_capex_ppe: 4791
+    ytd_capex_finance_leases: 3554
+    ytd_sbc: 286769
+    cash: 2411254                    # 1,002,401 cash + 1,408,853 short-term investments
+    total_debt: 0
+    guidance_nq_revenue_low: 756000      # Q3 FY2027
+    guidance_nq_revenue_high: 761000
+    guidance_fy_revenue_low: 2990000     # FY2027 (raised)
+    guidance_fy_revenue_high: 3030000
+
+  - id: q3-2027
+    end_date: 2026-10-31
+    report_date: 2026-12-01
+    announce_date: 2026-12-01
+    announce_session: after-close    # 8-K accepted 16:06 ET
+    revenue: 781702
+    shares_outstanding: 80637        # 80,637,102
+    shares_short: 2780.933
+    short_settlement_date: 2026-10-30
+    ytd_operating_cf: 517222
+    ytd_capex_ppe: 8214
+    ytd_capex_finance_leases: 4642
+    ytd_sbc: 404721
+    cash: 2384268                    # 899,845 cash + 1,484,423 short-term investments
+    total_debt: 0
+    guidance_nq_revenue_low: 814000      # Q4 FY2027
+    guidance_nq_revenue_high: 819000
+    guidance_fy_revenue_low: 3055000     # FY2027 (raised)
+    guidance_fy_revenue_high: 3060000

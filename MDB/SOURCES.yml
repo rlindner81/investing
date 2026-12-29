@@ -1,0 +1,130 @@
+_meta:
+  cik: 0001441816
+'2023-03-17':
+  quarter: q4-fy2023
+  period_end: '2023-01-31'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000144181623000027/
+  report_type: 10-K
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000144181623000023/mdb-013123xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/45083-q4-2023/
+'2023-06-02':
+  quarter: q1-fy2024
+  period_end: '2023-04-30'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000144181623000087/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000144181623000085/mdb-043023xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/58390-q1-2024/
+'2023-09-01':
+  quarter: q2-fy2024
+  period_end: '2023-07-31'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000144181623000168/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000144181623000166/mdb-073123xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/71844-q2-2024/
+'2023-12-07':
+  quarter: q3-fy2024
+  period_end: '2023-10-31'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000144181623000248/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000144181623000239/mdb-103123xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/93183-q3-2024/
+'2024-03-15':
+  quarter: q4-fy2024
+  period_end: '2024-01-31'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000144181624000049/
+  report_type: 10-K
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000144181624000045/mdb-13124xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/130032-q4-2024/
+'2024-05-31':
+  quarter: q1-fy2025
+  period_end: '2024-04-30'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000144181624000111/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000144181624000108/mdb-43024xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/174775-q1-2025/
+'2024-08-30':
+  quarter: q2-fy2025
+  period_end: '2024-07-31'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000144181624000188/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000144181624000185/mdb-73124xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/201783-q2-2025/
+'2024-12-10':
+  quarter: q3-fy2025
+  period_end: '2024-10-31'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000144181624000260/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000144181624000257/mdb-103124xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/225777-q3-2025/
+'2025-03-21':
+  quarter: q4-fy2025
+  period_end: '2025-01-31'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000144181625000057/
+  report_type: 10-K
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000144181625000046/mdb-13125xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/257675-q4-2025/
+'2025-06-04':
+  quarter: q1-fy2026
+  period_end: '2025-04-30'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000144181625000118/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000144181625000116/mdb-43025xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/324943-q1-2026/
+'2025-08-27':
+  quarter: q2-fy2026
+  period_end: '2025-07-31'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000144181625000181/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000144181625000176/mdb-73125xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/353544-q2-2026/
+'2025-12-02':
+  quarter: q3-fy2026
+  period_end: '2025-10-31'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000162828025054768/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000162828025054425/mdb-103125xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/378919-q3-2026/
+'2026-03-11':
+  quarter: q4-fy2026
+  period_end: '2026-01-31'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/
+  report_type: 10-K
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000162828026013199/mdb-13126xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/410020-q4-2026/
+'2026-05-29':
+  quarter: q1-fy2027
+  period_end: '2026-04-30'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000162828026039150/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000162828026038798/mdb-043026xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/578199-q1-2027/
+'2026-09-01':
+  quarter: q2-fy2027
+  period_end: '2026-07-31'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000162828026059830/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000162828026059794/mdb-073126xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/682016-q2-2027/
+'2026-12-01':
+  quarter: q3-fy2027
+  period_end: '2026-10-31'
+  report: https://www.sec.gov/Archives/edgar/data/1441816/000162828026076464/
+  report_type: 10-Q
+  letter: https://www.sec.gov/Archives/edgar/data/1441816/000162828026076462/mdb-103126xex991xrelease.htm
+  letter_type: 8-K
+  transcript: https://stockanalysis.com/stocks/mdb/transcripts/742356-q3-2027/
