@@ -9,6 +9,7 @@ _meta:
   report_type: 6-K
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312523141315/d340916dex991.htm
   letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/58216-q1-2023/
 '2023-08-16':
   quarter: q2-2023
   period_end: '2023-06-30'
@@ -16,6 +17,7 @@ _meta:
   report_type: 6-K
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312523213825/d518853dex991.htm
   letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/68401-q2-2023/
 '2023-11-15':
   quarter: q3-2023
   period_end: '2023-09-30'
@@ -23,6 +25,7 @@ _meta:
   report_type: 6-K
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312523277501/d256645dex991.htm
   letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/89631-q3-2023/
 '2024-03-06':
   quarter: q4-2023
   period_end: '2023-12-31'
@@ -30,6 +33,7 @@ _meta:
   report_type: 20-F
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312524059942/d686136dex991.htm
   letter_type: 20-F
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/124941-q4-2023/
 '2024-05-16':
   quarter: q1-2024
   period_end: '2024-03-31'
@@ -37,6 +41,7 @@ _meta:
   report_type: 6-K
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312524139926/d788354dex991.htm
   letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/174060-q1-2024/
 '2024-08-15':
   quarter: q2-2024
   period_end: '2024-06-30'
@@ -44,6 +49,7 @@ _meta:
   report_type: 6-K
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312524200955/d857221dex991.htm
   letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/182200-q2-2024/
 '2024-11-14':
   quarter: q3-2024
   period_end: '2024-09-30'
@@ -51,6 +57,7 @@ _meta:
   report_type: 6-K
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312524257928/d815449dex991.htm
   letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/222147-q3-2024/
 '2025-03-06':
   quarter: q4-2024
   period_end: '2024-12-31'
@@ -58,6 +65,7 @@ _meta:
   report_type: 20-F
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312525047729/d922533dex991.htm
   letter_type: 20-F
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/251862-q4-2024/
 '2025-05-13':
   quarter: q1-2025
   period_end: '2025-03-31'
@@ -65,6 +73,7 @@ _meta:
   report_type: 6-K
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312525118254/d56467dex991.htm
   letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/325079-q1-2025/
 '2025-08-14':
   quarter: q2-2025
   period_end: '2025-06-30'
@@ -72,6 +81,7 @@ _meta:
   report_type: 6-K
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312525180226/d79311dex991.htm
   letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/345831-q2-2025/
 '2025-11-13':
   quarter: q3-2025
   period_end: '2025-09-30'
@@ -79,6 +89,7 @@ _meta:
   report_type: 6-K
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312525278665/d715997dex991.htm
   letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/375105-q3-2025/
 '2026-03-05':
   quarter: q4-2025
   period_end: '2025-12-31'
@@ -86,6 +97,7 @@ _meta:
   report_type: 20-F
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312526092445/d150586dex991.htm
   letter_type: 20-F
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/407075-q4-2025/
 '2026-05-12':
   quarter: q1-2026
   period_end: '2026-03-31'
@@ -93,6 +105,7 @@ _meta:
   report_type: 6-K
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312526218013/d128173dex991.htm
   letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/583093-q1-2026/
 '2026-08-13':
   quarter: q2-2026
   period_end: '2026-06-30'
@@ -100,6 +113,7 @@ _meta:
   report_type: 6-K
   letter: https://www.sec.gov/Archives/edgar/data/1549802/000119312526347753/d143720dex991.htm
   letter_type: 6-K
+  transcript: https://stockanalysis.com/quote/hkg/9618/transcripts/666500-q2-2026/
 '2026-11-17':
   quarter: q3-2026
   period_end: '2026-09-30'
